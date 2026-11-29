@@ -237,8 +237,8 @@ setSarprasStat({totalUnit,totalBaik,totalRR,totalRB,pctBaik,itemCount:invArr.len
 }catch(e){console.error("sarpras load err",e);}
 // Load direktori guru (semua)
 try{const{data:pgw}=await supabaseClient.from("pegawai").select("id,nama,jabatan,foto_url,status_kepegawaian").eq("madrasah_id",madrasahId).eq("status","Aktif").order("nama");setDirektoriGuru(pgw||[]);}catch(e){console.error("direktori err",e);}
-// Load daftar siswa aktif
-try{const[swRes,klRes]=await Promise.all([supabaseClient.from("siswa").select("id,nama,jenis_kelamin,kelas_id").eq("madrasah_id",madrasahId).eq("status","Aktif").order("nama"),supabaseClient.from("kelas").select("id,tingkat,paralel").eq("madrasah_id",madrasahId).neq("paralel","Belum Dibagi").order("tingkat").order("paralel")]);const klMap={};(klRes.data||[]).forEach(k=>{klMap[k.id]=k;});const swWithKelas=(swRes.data||[]).map(s=>({...s,kelas:klMap[s.kelas_id]||null}));console.log("daftar siswa loaded:",swWithKelas.length,"siswa",klRes.data?.length,"kelas",swRes.error,klRes.error);setDaftarSiswaKelas({siswa:swWithKelas,kelas:klRes.data||[]});}catch(e){console.error("siswa dash err",e);}
+// Load daftar siswa aktif (hanya kalau sudah login)
+try{const[swRes,klRes]=await Promise.all([supabaseClient.from("siswa").select("id,nama,jenis_kelamin,kelas_id").eq("madrasah_id",madrasahId).eq("status","Aktif").order("nama"),supabaseClient.from("kelas").select("id,tingkat,paralel").eq("madrasah_id",madrasahId).neq("paralel","Belum Dibagi").order("tingkat").order("paralel")]);const klMap={};(klRes.data||[]).forEach(k=>{klMap[k.id]=k;});const swWithKelas=(swRes.data||[]).map(s=>({...s,kelas:klMap[s.kelas_id]||null}));setDaftarSiswaKelas({siswa:swWithKelas,kelas:klRes.data||[]});}catch(e){console.error("siswa dash err",e);}
 // Load komite sekolah
 try{const{data:km}=await supabaseClient.from("komite_sekolah").select("*").eq("madrasah_id",madrasahId).order("urutan");setKomiteList(km||[]);}catch(e){console.error("komite err",e);}
 // Load galeri foto terbaru (6 foto)
