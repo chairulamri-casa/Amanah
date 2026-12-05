@@ -46,6 +46,7 @@ body.is-admin .hero{margin-top:0}
 .hero-slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease}
 .hero-slide.active{opacity:1}
 .hero-slide-bg{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-slide-bg.portrait{object-fit:contain;background:#0D2137}
 .hero-slide-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;min-height:500px}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,33,55,.85) 0%,rgba(13,33,55,.3) 50%,rgba(13,33,55,.1) 100%);z-index:1}
 .hero-content{position:absolute;bottom:0;left:0;right:0;padding:40px 24px;z-index:2}
@@ -492,7 +493,7 @@ function buildSlides() {
   container.innerHTML = slideData.map((s,i) => `
     <div class="hero-slide${i===0?" active":""}" data-idx="${i}">
       ${s.src
-        ? `<img class="hero-slide-bg" src="${s.src}" alt="Banner ${i+1}"/>`
+        ? `<img class="hero-slide-bg" src="${s.src}" alt="Banner ${i+1}" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('portrait')"/>`
         : `<div class="hero-slide-placeholder" style="background:linear-gradient(135deg,#0D2137 0%,#1a4a7a 50%,#0A7C5C 100%)"></div>`}
     </div>`).join("");
   dots.innerHTML = slideData.map((_,i) => `<button class="hero-dot${i===0?" active":""}" onclick="goSlide(${i})"></button>`).join("");
@@ -592,7 +593,7 @@ async function uploadBannerToSupabase(input) {
     const insResp = await sbFetch(`/rest/v1/landing_banners`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Prefer": "return=representation" },
-      body: JSON.stringify({ sekolah_slug: SLUG, urutan, foto_url: fotoUrl, caption: file.name.replace(/\.[^.]+$/,""), sub: "", aktif: true })
+      body: JSON.stringify({ sekolah_slug: SLUG, urutan, foto_url: fotoUrl, caption: "SD Negeri Lambada Klieng", sub: "Unggul dalam Prestasi, Berkarakter Mulia, Berwawasan Lingkungan", aktif: true })
     });
     if (!insResp.ok) throw new Error("insert error");
     showToast("✅ Banner berhasil diupload!");
