@@ -200,6 +200,7 @@ footer{background:var(--navy);border-top:1px solid rgba(200,154,46,.2);padding:3
 </nav>
 
 <!-- ADMIN PANEL (tampil hanya jika ?admin=1) -->
+<script>if(location.search.indexOf('admin=1')>-1){document.write('<style>#adminBanner{display:block!important}</style>');}</script>
 <section id="adminBanner" style="display:none;background:#0D2137;padding:20px 24px;border-bottom:2px solid #C89A2E;margin-top:60px">
   <div style="max-width:1100px;margin:0 auto">
     <div style="background:rgba(200,154,46,.2);border:1px solid rgba(200,154,46,.5);border-radius:10px;padding:12px 16px;margin-bottom:16px;color:#F0C84A;font-size:13px;font-weight:700">
