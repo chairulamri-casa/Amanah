@@ -493,7 +493,7 @@ function buildSlides() {
   container.innerHTML = slideData.map((s,i) => `
     <div class="hero-slide${i===0?" active":""}" data-idx="${i}">
       ${s.src
-        ? `<img class="hero-slide-bg" src="${s.src}" alt="Banner ${i+1}" onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('portrait')"/>`
+        ? `<img class="hero-slide-bg" src="${s.src}" alt="Banner ${i+1}" onload="if(this.naturalHeight/this.naturalWidth>1.5)this.classList.add('portrait')"/>`
         : `<div class="hero-slide-placeholder" style="background:linear-gradient(135deg,#0D2137 0%,#1a4a7a 50%,#0A7C5C 100%)"></div>`}
     </div>`).join("");
   dots.innerHTML = slideData.map((_,i) => `<button class="hero-dot${i===0?" active":""}" onclick="goSlide(${i})"></button>`).join("");
