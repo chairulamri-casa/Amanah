@@ -367,7 +367,7 @@ let slideTimer = null;
 
 // ── INIT ──
 document.getElementById("footerYear").textContent = new Date().getFullYear();
-loadBannersLocal();
+// banner dimuat via DOMContentLoaded → loadBannersFromSupabase()
 loadData();
 
 async function loadData() {
