@@ -45,8 +45,7 @@ body.is-admin .hero{margin-top:0}
 .hero-slides{position:absolute;inset:0;width:100%;height:100%}
 .hero-slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease}
 .hero-slide.active{opacity:1}
-.hero-slide-bg{width:100%;height:100%;object-fit:cover;object-position:center}
-.hero-slide-bg.portrait{object-fit:contain;background:#0D2137}
+.hero-slide-bg{width:100%;height:100%;object-fit:cover;object-position:center top}
 .hero-slide-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;min-height:500px}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,33,55,.85) 0%,rgba(13,33,55,.3) 50%,rgba(13,33,55,.1) 100%);z-index:1}
 .hero-content{position:absolute;bottom:0;left:0;right:0;padding:40px 24px;z-index:2}
@@ -201,7 +200,19 @@ footer{background:var(--navy);border-top:1px solid rgba(200,154,46,.2);padding:3
 </nav>
 
 <!-- ADMIN PANEL (tampil hanya jika ?admin=1) -->
-<script>if(location.search.indexOf('admin=1')>-1){document.write('<style>#adminBanner{display:block!important}</style>');}</script>
+<script>
+if(location.search.indexOf('admin=1')>-1){
+  var _ap = sessionStorage.getItem('adminPass');
+  if(!_ap){_ap = prompt('🔐 Password Admin:');}
+  if(_ap === 'SDNLambada2025'){
+    sessionStorage.setItem('adminPass','SDNLambada2025');
+    document.write('<style>#adminBanner{display:block!important}</style>');
+  } else {
+    alert('❌ Password salah!');
+    history.replaceState(null,'',location.pathname);
+  }
+}
+</script>
 <section id="adminBanner" style="display:none;background:#0D2137;padding:20px 24px;border-bottom:2px solid #C89A2E;margin-top:60px">
   <div style="max-width:1100px;margin:0 auto">
     <div style="background:rgba(200,154,46,.2);border:1px solid rgba(200,154,46,.5);border-radius:10px;padding:12px 16px;margin-bottom:16px;color:#F0C84A;font-size:13px;font-weight:700">
@@ -493,7 +504,7 @@ function buildSlides() {
   container.innerHTML = slideData.map((s,i) => `
     <div class="hero-slide${i===0?" active":""}" data-idx="${i}">
       ${s.src
-        ? `<img class="hero-slide-bg" src="${s.src}" alt="Banner ${i+1}" onload="if(this.naturalHeight/this.naturalWidth>1.5)this.classList.add('portrait')"/>`
+        ? `<img class="hero-slide-bg" src="${s.src}" alt="Banner ${i+1}" />`
         : `<div class="hero-slide-placeholder" style="background:linear-gradient(135deg,#0D2137 0%,#1a4a7a 50%,#0A7C5C 100%)"></div>`}
     </div>`).join("");
   dots.innerHTML = slideData.map((_,i) => `<button class="hero-dot${i===0?" active":""}" onclick="goSlide(${i})"></button>`).join("");
