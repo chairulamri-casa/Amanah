@@ -593,7 +593,7 @@ function saveBanners() {
   } catch(e) { showToast("⚠️ Gagal menyimpan (storage penuh?)"); }
 }
 
-// Tampilkan panel admin jika ada ?admin=1 di URL
+// Tampilkan panel admin jika ada ?admin=1 di URL + render slot banner
 (function(){
   try {
     var params = new URLSearchParams(window.location.search);
@@ -604,6 +604,12 @@ function saveBanners() {
         el.removeAttribute("hidden");
       }
       document.body.classList.add("is-admin");
+      // Render slot banner setelah DOM siap
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function(){ renderBannerSlots(); });
+      } else {
+        renderBannerSlots();
+      }
     }
   } catch(e) {}
 })();
