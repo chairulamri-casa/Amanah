@@ -206,12 +206,13 @@ footer{background:var(--navy);border-top:1px solid rgba(200,154,46,.2);padding:3
     <div style="background:rgba(200,154,46,.2);border:1px solid rgba(200,154,46,.5);border-radius:10px;padding:12px 16px;margin-bottom:16px;color:#F0C84A;font-size:13px;font-weight:700">
       🛠️ MODE ADMIN — Kelola Banner Hero
     </div>
-    <div style="color:rgba(255,255,255,.7);font-size:12px;margin-bottom:14px">Klik slot kosong (+) untuk upload foto/flyer banner. Maks 5 banner. Klik <strong style="color:#F0C84A">💾 Simpan Banner</strong> setelah selesai.</div>
+    <div style="color:rgba(255,255,255,.7);font-size:12px;margin-bottom:14px">Klik <strong style="color:#F0C84A">+ Tambah Banner</strong> untuk upload foto/flyer. Maks 5 banner. Banner langsung tampil untuk semua pengunjung.</div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
-      <div style="color:rgba(255,255,255,.5);font-size:11px">* Banner tersimpan di browser lokal. Hanya terlihat di perangkat ini.</div>
-      <button onclick="saveBanners()" style="background:#C89A2E;color:#0D2137;border:none;font-size:13px;font-weight:700;padding:9px 18px;border-radius:8px;cursor:pointer">💾 Simpan Banner</button>
+      <div id="adminStatus" style="color:rgba(255,255,255,.5);font-size:11px">☁️ Banner tersimpan di cloud — tampil di semua perangkat.</div>
+      <button onclick="triggerAddBanner()" style="background:#C89A2E;color:#0D2137;border:none;font-size:13px;font-weight:700;padding:9px 18px;border-radius:8px;cursor:pointer">➕ Tambah Banner</button>
     </div>
-    <div id="bannerSlots" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px"></div>
+    <input type="file" id="bannerFileInput" accept="image/*" style="display:none" onchange="uploadBannerToSupabase(this)"/>
+    <div id="bannerSlots" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px"></div>
   </div>
 </section>
 
@@ -518,79 +519,116 @@ function updateHeroText(idx) {
   document.getElementById("heroSub").textContent = s.sub || "Unggul dalam Prestasi, Berkarakter Mulia, Berwawasan Lingkungan";
 }
 
-// ── BANNER ADMIN (localStorage) ──
+// ── BANNER ADMIN (Supabase Storage) ──
 const MAX_BANNERS = 5;
-let bannerData = []; // [{src, caption, sub}]
+const SUPABASE_URL = "https://jjpfynctfonnrwaduvds.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqcGZ5bmN0Zm9ubnJ3YWR1dmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcwNTI5ODIsImV4cCI6MjEwMjYyODk4Mn0.vDMzgrtiqZ5AFaIb-j20hs8XUMB7MvA9jGROHBzAmEM";
+const BUCKET = "banners";
+const SLUG = "sdn-lambada-klieng";
+let bannerData = [];
 
-function loadBannersLocal() {
+async function sbFetch(path, opts={}) {
+  const headers = { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON, ...(opts.headers||{}) };
+  return fetch(SUPABASE_URL + path, { ...opts, headers });
+}
+
+async function loadBannersFromSupabase() {
   try {
-    const saved = localStorage.getItem("sdn_lambada_banners");
-    if (saved) bannerData = JSON.parse(saved);
+    const r = await sbFetch(`/rest/v1/landing_banners?sekolah_slug=eq.${SLUG}&aktif=eq.true&order=urutan.asc&select=id,foto_url,caption,sub`);
+    if (!r.ok) throw new Error("fetch error");
+    const rows = await r.json();
+    bannerData = rows.map(row => ({ id: row.id, src: row.foto_url, caption: row.caption || "SD Negeri Lambada Klieng", sub: row.sub || "" }));
   } catch(e) { bannerData = []; }
   slideData = bannerData.length ? bannerData : [];
   buildSlides();
-  renderBannerSlots();
+  if (document.getElementById("adminBanner") && document.getElementById("adminBanner").style.display !== "none") {
+    renderBannerSlots();
+  }
 }
 
 function renderBannerSlots() {
   const el = document.getElementById("bannerSlots");
+  if (!el) return;
   let html = "";
-  for (let i = 0; i < MAX_BANNERS; i++) {
-    const b = bannerData[i];
-    if (b && b.src) {
-      html += `<div class="banner-slot" style="border-style:solid;border-color:rgba(200,154,46,.6)">
-        <img src="${b.src}" alt="Banner ${i+1}"/>
-        <div class="banner-slot-overlay">
-          <span style="color:white;font-size:12px;font-weight:600">Ganti Foto</span>
-          <input type="file" accept="image/*" onchange="replaceBanner(${i},this)"/>
-        </div>
-        <button class="banner-slot-delete" onclick="deleteBanner(${i})">✕</button>
-      </div>`;
-    } else {
-      html += `<div class="banner-slot">
-        <div class="banner-add-icon">+</div>
-        <div class="banner-slot-label">Tambah Banner</div>
-        <div class="banner-slot-num">Slot ${i+1}</div>
-        <input type="file" accept="image/*" onchange="addBanner(${i},this)"/>
-      </div>`;
-    }
+  bannerData.forEach((b, i) => {
+    html += `<div style="position:relative;border-radius:10px;overflow:hidden;border:2px solid rgba(200,154,46,.6);aspect-ratio:16/9;background:#0a1929">
+      <img src="${b.src}" alt="Banner ${i+1}" style="width:100%;height:100%;object-fit:cover"/>
+      <button onclick="deleteBannerSupabase('${b.id}')" style="position:absolute;top:6px;right:6px;background:rgba(192,57,43,.9);color:white;border:none;border-radius:50%;width:26px;height:26px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+      <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(13,33,55,.8);color:rgba(255,255,255,.8);font-size:10px;padding:4px 8px">Slot ${i+1}</div>
+    </div>`;
+  });
+  if (bannerData.length < MAX_BANNERS) {
+    html += `<div onclick="triggerAddBanner()" style="border-radius:10px;border:2px dashed rgba(200,154,46,.4);aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:rgba(200,154,46,.05);color:rgba(200,154,46,.7)">
+      <div style="font-size:32px;line-height:1">+</div>
+      <div style="font-size:11px;margin-top:4px">Tambah Banner</div>
+    </div>`;
   }
   el.innerHTML = html;
 }
 
-function addBanner(idx, input) {
+function triggerAddBanner() {
+  if (bannerData.length >= MAX_BANNERS) { showToast("⚠️ Maks 5 banner"); return; }
+  document.getElementById("bannerFileInput").click();
+}
+
+async function uploadBannerToSupabase(input) {
   const file = input.files[0];
+  input.value = "";
   if (!file) return;
-  if (file.size > 3*1024*1024) { showToast("⚠️ Ukuran file maks 3MB"); return; }
-  const reader = new FileReader();
-  reader.onload = e => {
-    bannerData[idx] = { src: e.target.result, caption: file.name.replace(/\.[^.]+$/,""), sub: "" };
-    slideData = bannerData.filter(Boolean);
-    buildSlides();
-    renderBannerSlots();
-    showToast("✅ Banner ditambahkan");
-  };
-  reader.readAsDataURL(file);
-}
-
-function replaceBanner(idx, input) {
-  addBanner(idx, input);
-}
-
-function deleteBanner(idx) {
-  bannerData[idx] = null;
-  bannerData = bannerData.filter(Boolean);
-  slideData = [...bannerData];
-  buildSlides();
-  renderBannerSlots();
-  showToast("🗑️ Banner dihapus");
-}
-
-function saveBanners() {
+  if (file.size > 5*1024*1024) { showToast("⚠️ Ukuran file maks 5MB"); return; }
+  setAdminStatus("⏳ Mengupload...");
   try {
-    localStorage.setItem("sdn_lambada_banners", JSON.stringify(bannerData));
-    showToast("✅ Banner tersimpan!");
-  } catch(e) { showToast("⚠️ Gagal menyimpan (storage penuh?)"); }
+    const ext = file.name.split(".").pop() || "jpg";
+    const fname = `${SLUG}/${Date.now()}.${ext}`;
+    // Upload ke Storage
+    const upResp = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${fname}`, {
+      method: "POST",
+      headers: { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON, "Content-Type": file.type, "x-upsert": "true" },
+      body: file
+    });
+    if (!upResp.ok) { const e = await upResp.text(); throw new Error(e); }
+    const fotoUrl = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${fname}`;
+    // Simpan ke tabel
+    const urutan = bannerData.length + 1;
+    const insResp = await sbFetch(`/rest/v1/landing_banners`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Prefer": "return=representation" },
+      body: JSON.stringify({ sekolah_slug: SLUG, urutan, foto_url: fotoUrl, caption: file.name.replace(/\.[^.]+$/,""), sub: "", aktif: true })
+    });
+    if (!insResp.ok) throw new Error("insert error");
+    showToast("✅ Banner berhasil diupload!");
+    setAdminStatus("☁️ Banner tersimpan di cloud — tampil di semua perangkat.");
+    await loadBannersFromSupabase();
+  } catch(e) {
+    showToast("❌ Gagal upload: " + e.message);
+    setAdminStatus("⚠️ Upload gagal. Coba lagi.");
+  }
+}
+
+async function deleteBannerSupabase(id) {
+  if (!confirm("Hapus banner ini?")) return;
+  setAdminStatus("⏳ Menghapus...");
+  try {
+    // Cari foto_url dulu
+    const row = bannerData.find(b => b.id === id);
+    // Hapus dari tabel
+    await sbFetch(`/rest/v1/landing_banners?id=eq.${id}`, { method: "DELETE" });
+    // Hapus dari storage jika bisa
+    if (row && row.src) {
+      const path = row.src.replace(`${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/`, "");
+      await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
+        method: "DELETE", headers: { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON }
+      });
+    }
+    showToast("🗑️ Banner dihapus");
+    setAdminStatus("☁️ Banner tersimpan di cloud — tampil di semua perangkat.");
+    await loadBannersFromSupabase();
+  } catch(e) { showToast("❌ Gagal hapus: " + e.message); }
+}
+
+function setAdminStatus(msg) {
+  const el = document.getElementById("adminStatus");
+  if (el) el.textContent = msg;
 }
 
 // Tampilkan panel admin jika ada ?admin=1 di URL + render slot banner
@@ -604,12 +642,7 @@ function saveBanners() {
         el.removeAttribute("hidden");
       }
       document.body.classList.add("is-admin");
-      // Render slot banner setelah DOM siap
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", function(){ renderBannerSlots(); });
-      } else {
-        renderBannerSlots();
-      }
+      // Slot akan dirender setelah loadBannersFromSupabase() selesai
     }
   } catch(e) {}
 })();
@@ -634,29 +667,9 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove("show"), 3000);
 }
 
-// ── LOAD BANNER DARI LOCALSTORAGE (halaman publik & admin) ──
-// Jalankan setelah seluruh DOM siap
+// ── LOAD BANNER DARI SUPABASE (halaman publik & admin) ──
 window.addEventListener("DOMContentLoaded", function() {
-  try {
-    const saved = localStorage.getItem("sdn_lambada_banners");
-    if (!saved) return;
-    const bd = JSON.parse(saved);
-    if (!bd || !bd.length) return;
-
-    // Filter yang punya src
-    const validBanners = bd.filter(function(b){ return b && b.src; });
-    if (!validBanners.length) return;
-
-    // Set slideData global lalu rebuild
-    slideData = validBanners.map(function(b){
-      return { src: b.src, caption: b.caption || "SD Negeri Lambada Klieng", sub: b.sub || "Unggul dalam Prestasi, Berkarakter Mulia, Berwawasan Lingkungan" };
-    });
-    bannerData = validBanners;
-
-    buildSlides();
-  } catch(e) {
-    console.warn("Banner localStorage error:", e);
-  }
+  loadBannersFromSupabase();
 });
 </script>
 </body>
