@@ -521,10 +521,9 @@ function updateHeroText(idx) {
 
 // ── BANNER ADMIN (Supabase Storage) ──
 const MAX_BANNERS = 5;
-const SUPABASE_URL = "https://jjpfynctfonnrwaduvds.supabase.co";
-const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqcGZ5bmN0Zm9ubnJ3YWR1dmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcwNTI5ODIsImV4cCI6MjEwMjYyODk4Mn0.vDMzgrtiqZ5AFaIb-j20hs8XUMB7MvA9jGROHBzAmEM";
+const SUPABASE_ANON = SUPABASE_KEY;
 const BUCKET = "banners";
-const SLUG = "sdn-lambada-klieng";
+const SLUG = SEKOLAH_SLUG;
 let bannerData = [];
 
 async function sbFetch(path, opts={}) {
