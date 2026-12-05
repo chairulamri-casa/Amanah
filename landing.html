@@ -41,6 +41,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,33,55,.96
 
 /* HERO BANNER */
 .hero{position:relative;height:100svh;min-height:500px;max-height:800px;overflow:hidden;margin-top:60px;background:#0D2137}
+body.is-admin .hero{margin-top:0}
 .hero-slides{position:absolute;inset:0;width:100%;height:100%}
 .hero-slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease}
 .hero-slide.active{opacity:1}
@@ -198,8 +199,23 @@ footer{background:var(--navy);border-top:1px solid rgba(200,154,46,.2);padding:3
   </div>
 </nav>
 
+<!-- ADMIN PANEL (tampil hanya jika ?admin=1) -->
+<section id="adminBanner" style="display:none;background:#0D2137;padding:20px 24px;border-bottom:2px solid #C89A2E;margin-top:60px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="background:rgba(200,154,46,.2);border:1px solid rgba(200,154,46,.5);border-radius:10px;padding:12px 16px;margin-bottom:16px;color:#F0C84A;font-size:13px;font-weight:700">
+      🛠️ MODE ADMIN — Kelola Banner Hero
+    </div>
+    <div style="color:rgba(255,255,255,.7);font-size:12px;margin-bottom:14px">Klik slot kosong (+) untuk upload foto/flyer banner. Maks 5 banner. Klik <strong style="color:#F0C84A">💾 Simpan Banner</strong> setelah selesai.</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+      <div style="color:rgba(255,255,255,.5);font-size:11px">* Banner tersimpan di browser lokal. Hanya terlihat di perangkat ini.</div>
+      <button onclick="saveBanners()" style="background:#C89A2E;color:#0D2137;border:none;font-size:13px;font-weight:700;padding:9px 18px;border-radius:8px;cursor:pointer">💾 Simpan Banner</button>
+    </div>
+    <div id="bannerSlots" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px"></div>
+  </div>
+</section>
+
 <!-- HERO BANNER -->
-<section class="hero">
+<section class="hero" style="margin-top:0">
   <div class="hero-slides" id="heroSlides">
     <!-- Slide placeholder awal -->
     <div class="hero-slide active" data-caption="Selamat Datang di SDN Lambada Klieng" data-sub="Madrasah Berprestasi, Berkarakter, dan Berdaya Saing">
@@ -294,23 +310,7 @@ footer{background:var(--navy);border-top:1px solid rgba(200,154,46,.2);padding:3
   </div>
 </section>
 
-<!-- ADMIN BANNER UPLOAD -->
-<section class="admin-banner-section" id="adminBanner" style="display:none">
-  <div class="admin-banner-inner">
-    <div style="background:rgba(200,154,46,.15);border:1px solid rgba(200,154,46,.3);border-radius:10px;padding:12px 16px;margin-bottom:20px;color:rgba(255,255,255,.7);font-size:12px">
-      🛠️ <strong style="color:var(--gold-light)">MODE ADMIN AKTIF</strong> — Panel ini hanya tampil saat URL mengandung <code style="background:rgba(255,255,255,.1);padding:1px 5px;border-radius:3px">?admin=1</code>
-    </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
-      <div>
-        <div class="admin-banner-title">🖼️ Kelola Banner Hero</div>
-        <div class="admin-banner-desc">Klik slot + untuk upload foto/flyer (maks 5 banner). Klik "Simpan Banner" setelah selesai upload.</div>
-      </div>
-      <button class="banner-upload-btn" onclick="saveBanners()">💾 Simpan Banner</button>
-    </div>
-    <div class="banner-slots" id="bannerSlots"></div>
-    <p style="color:rgba(255,255,255,.35);font-size:11px;margin-top:12px">* Banner disimpan di browser lokal. Untuk banner permanen lintas perangkat, hubungi pengelola sistem.</p>
-  </div>
-</section>
+<!-- admin panel sudah dipindah ke atas -->
 
 <!-- FOOTER -->
 <footer>
@@ -593,9 +593,19 @@ function saveBanners() {
 }
 
 // Tampilkan panel admin jika ada ?admin=1 di URL
-if (new URLSearchParams(location.search).get("admin") === "1") {
-  document.getElementById("adminBanner").style.display = "block";
-}
+(function(){
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("admin") === "1") {
+      var el = document.getElementById("adminBanner");
+      if (el) {
+        el.style.cssText = "display:block!important";
+        el.removeAttribute("hidden");
+      }
+      document.body.classList.add("is-admin");
+    }
+  } catch(e) {}
+})();
 
 // ── LIGHTBOX ──
 function openLightbox(src, alt) {
