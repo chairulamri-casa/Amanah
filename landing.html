@@ -45,7 +45,7 @@ body.is-admin .hero{margin-top:0}
 .hero-slides{position:absolute;inset:0;width:100%;height:100%}
 .hero-slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease}
 .hero-slide.active{opacity:1}
-.hero-slide-bg{width:100%;height:100%;object-fit:cover;object-position:center top}
+.hero-slide-bg{width:100%;height:100%;object-fit:cover;object-position:center center}
 .hero-slide-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;min-height:500px}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,33,55,.85) 0%,rgba(13,33,55,.3) 50%,rgba(13,33,55,.1) 100%);z-index:1}
 .hero-content{position:absolute;bottom:0;left:0;right:0;padding:40px 24px;z-index:2}
@@ -106,14 +106,11 @@ body.is-admin .hero{margin-top:0}
 .pgm-isi{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
 .pgm-tgl{font-size:11px;color:var(--muted);margin-top:5px}
 
-/* PROFIL / VISI MISI */
-.profil-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.profil-box{background:var(--white);border-radius:16px;padding:28px;box-shadow:var(--shadow)}
-.profil-box-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.profil-box p{font-size:14px;color:var(--muted);line-height:1.7}
-.misi-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.misi-list li{display:flex;gap:10px;font-size:13px;color:var(--muted);line-height:1.5}
-.misi-list li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px}
+/* PROFIL DATA UMUM */
+.profil-info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.profil-info-card{background:var(--cream);border-radius:14px;padding:20px 22px;border:1px solid var(--border)}
+.profil-info-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:6px}
+.profil-info-val{font-size:15px;font-weight:600;color:var(--navy);line-height:1.4}
 
 /* GALERI */
 .galeri-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
@@ -189,7 +186,8 @@ footer{background:var(--navy);border-top:1px solid rgba(200,154,46,.2);padding:3
 <nav>
   <div class="nav-inner">
     <a class="nav-brand" href="#">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Logo_Kemendikbud_RI_2020.svg/120px-Logo_Kemendikbud_RI_2020.svg.png" alt="Logo" onerror="this.style.display='none'"/>
+      <img id="navLogo" src="" alt="Logo" style="display:none" onerror="this.style.display='none'"/>
+      <span id="navLogoEmoji" style="font-size:28px;line-height:1">🏫</span>
       <div>
         <div class="nav-brand-text">SD Negeri Lambada Klieng</div>
         <div class="nav-brand-sub">Aceh Besar</div>
@@ -288,39 +286,23 @@ if(location.search.indexOf('admin=1')>-1){
   </div>
 </section>
 
-<!-- VISI MISI -->
+<!-- PROFIL SEKOLAH -->
 <section class="section" style="background:var(--white)" id="profil">
   <div class="section-inner">
     <div class="section-head">
       <div>
         <h2 class="section-title">Profil <span>Sekolah</span></h2>
-        <p class="section-desc">Visi, misi, dan identitas SDN Lambada Klieng</p>
+        <p class="section-desc">Identitas dan data umum SDN Lambada Klieng</p>
       </div>
     </div>
-    <div class="profil-wrap">
-      <div class="profil-box">
-        <div class="profil-box-title">🎯 Visi</div>
-        <p id="profilVisi">Memuat data sekolah...</p>
-      </div>
-      <div class="profil-box">
-        <div class="profil-box-title">📌 Misi</div>
-        <ul class="misi-list" id="profilMisi"></ul>
-      </div>
+    <div class="profil-info-grid" id="profilInfoGrid">
+      <div class="profil-info-card"><div class="profil-info-label">🏫 Nama Sekolah</div><div class="profil-info-val" id="piNama">SD Negeri Lambada Klieng</div></div>
+      <div class="profil-info-card"><div class="profil-info-label">🔢 NPSN</div><div class="profil-info-val" id="piNpsn">—</div></div>
+      <div class="profil-info-card"><div class="profil-info-label">🏆 Akreditasi</div><div class="profil-info-val" id="piAkreditasi">—</div></div>
+      <div class="profil-info-card"><div class="profil-info-label">📍 Alamat</div><div class="profil-info-val" id="piAlamat">—</div></div>
+      <div class="profil-info-card"><div class="profil-info-label">🗓️ Tahun Berdiri</div><div class="profil-info-val" id="piTahun">—</div></div>
+      <div class="profil-info-card"><div class="profil-info-label">📞 Kontak</div><div class="profil-info-val" id="piKontak">—</div></div>
     </div>
-  </div>
-</section>
-
-<!-- GALERI -->
-<section class="section" id="galeri">
-  <div class="section-inner">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title">📸 <span>Galeri</span></h2>
-        <p class="section-desc">Dokumentasi kegiatan dan momen sekolah</p>
-      </div>
-      <a class="see-all" href="index8.html?sekolah=sdn-lambada-klieng">Lihat semua →</a>
-    </div>
-    <div class="galeri-grid" id="galeriGrid"><div class="empty">Memuat galeri...</div></div>
   </div>
 </section>
 
@@ -339,7 +321,6 @@ if(location.search.indexOf('admin=1')>-1){
         <li><a href="#berita">Berita</a></li>
         <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#profil">Profil Sekolah</a></li>
-        <li><a href="#galeri">Galeri</a></li>
       </ul>
     </div>
     <div>
@@ -366,13 +347,13 @@ if(location.search.indexOf('admin=1')>-1){
 <div class="toast" id="toast"></div>
 
 <script>
-const SUPABASE_URL = "https://jjpfynctfonnrwaduvds.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqcGZ5bmN0Zm9ubnJ3YWR1dmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcwNTI5ODIsImV4cCI6MjEwMjYyODk4Mn0.vDMzgrtiqZ5AFaIb-j20hs8XUMB7MvA9jGROHBzAmEM";
+const SUPABASE_URL = "https://djnbttyjyzknujrepdfe.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqbmJ0dHlqeXprbnVqcmVwZGZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY1Mzc3MDksImV4cCI6MjEwMjExMzcwOX0.UfrTknQM7EU_3BiSGBy9bPtOeXh5u14X4ujRNxRlYcM";
 const SEKOLAH_SLUG = "sdn-lambada-klieng";
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let madrasahId = null;
+let madrasahId = "f7c1e9fa-8568-4e2e-9924-c61fd4983286"; // SD Negeri Lambada Klieng
 let slideData = []; // {src, caption, sub}
 let slideIdx = 0;
 let slideTimer = null;
@@ -385,31 +366,26 @@ loadData();
 async function loadData() {
   try {
     // Ambil madrasah
-    const {data: m} = await sb.from("madrasah").select("id,nama,alamat,npsn,visi,misi,logo_url").eq("slug", SEKOLAH_SLUG).single();
+    const {data: m} = await sb.from("madrasah").select("id,nama,alamat,npsn,akreditasi,tahun_berdiri,telepon,logo_url").eq("slug", SEKOLAH_SLUG).single();
     if (m) {
       madrasahId = m.id;
-      // Profil
-      document.getElementById("profilVisi").textContent = m.visi || "Menjadi sekolah unggul yang melahirkan generasi berprestasi, berkarakter mulia, dan berwawasan lingkungan.";
-      const misiEl = document.getElementById("profilMisi");
-      const misiList = m.misi ? m.misi.split("\n").filter(Boolean) : [
-        "Menyelenggarakan pembelajaran yang aktif, kreatif, efektif, dan menyenangkan.",
-        "Menumbuhkan karakter siswa yang berakhlak mulia dan bertanggung jawab.",
-        "Mengembangkan potensi siswa melalui kegiatan ekstrakurikuler dan prestasi.",
-        "Mewujudkan lingkungan sekolah yang bersih, hijau, dan kondusif."
-      ];
-      misiEl.innerHTML = misiList.map(x => `<li>${x}</li>`).join("");
+      // Profil data umum
+      document.getElementById("piNama").textContent = m.nama || "SD Negeri Lambada Klieng";
+      document.getElementById("piNpsn").textContent = m.npsn || "—";
+      document.getElementById("piAkreditasi").textContent = m.akreditasi || "—";
+      document.getElementById("piAlamat").textContent = m.alamat || "Aceh Besar, Provinsi Aceh";
+      document.getElementById("piTahun").textContent = m.tahun_berdiri || "—";
+      document.getElementById("piKontak").textContent = m.telepon || "—";
+      // Logo nav
+      if (m.logo_url) {
+        const nl = document.getElementById("navLogo");
+        nl.src = m.logo_url; nl.style.display = "block";
+        document.getElementById("navLogoEmoji").style.display = "none";
+      }
       // Footer
       document.getElementById("footerAlamat").innerHTML = (m.alamat || "Aceh Besar, Provinsi Aceh") + "<br>NPSN: " + (m.npsn || "—");
     }
   } catch(e){}
-
-  if (!madrasahId) {
-    // fallback: coba ambil berdasarkan nama
-    try {
-      const {data:m2} = await sb.from("madrasah").select("id").ilike("nama","%lambada klieng%").single();
-      if(m2) madrasahId = m2.id;
-    } catch(e){}
-  }
 
   if (!madrasahId) {
     document.getElementById("beritaGrid").innerHTML = '<div class="empty">Data sekolah tidak ditemukan.</div>';
@@ -418,20 +394,20 @@ async function loadData() {
     return;
   }
 
-  await Promise.all([loadStats(), loadBerita(), loadPengumuman(), loadGaleri()]);
+  await Promise.all([loadStats(), loadBerita(), loadPengumuman()]);
 }
 
 async function loadStats() {
   try {
-    const {count:s} = await sb.from("siswa").select("id",{count:"exact",head:true}).eq("madrasah_id",madrasahId).eq("aktif",true);
+    const {count:s} = await sb.from("siswa").select("id",{count:"exact",head:true}).eq("madrasah_id",madrasahId);
     document.getElementById("statSiswa").textContent = s ?? "—";
   } catch(e){ document.getElementById("statSiswa").textContent="—"; }
   try {
-    const {count:g} = await sb.from("pegawai").select("id",{count:"exact",head:true}).eq("madrasah_id",madrasahId).eq("aktif",true);
+    const {count:g} = await sb.from("pegawai").select("id",{count:"exact",head:true}).eq("madrasah_id",madrasahId);
     document.getElementById("statGuru").textContent = g ?? "—";
   } catch(e){ document.getElementById("statGuru").textContent="—"; }
   try {
-    const {count:k} = await sb.from("kelas").select("id",{count:"exact",head:true}).eq("madrasah_id",madrasahId).eq("aktif",true);
+    const {count:k} = await sb.from("kelas").select("id",{count:"exact",head:true}).eq("madrasah_id",madrasahId);
     document.getElementById("statKelas").textContent = k ?? "—";
   } catch(e){ document.getElementById("statKelas").textContent="—"; }
 }
@@ -444,16 +420,16 @@ function setDefaultStats(){
 
 async function loadBerita() {
   try {
-    const {data} = await sb.from("berita").select("id,judul,isi,foto_url,kategori,tanggal_publikasi").eq("madrasah_id",madrasahId).eq("aktif",true).order("sorotan",{ascending:false}).order("tanggal_publikasi",{ascending:false}).limit(6);
+    const {data} = await sb.from("berita").select("id,judul,konten,foto_url,tanggal_terbit").eq("madrasah_id",madrasahId).order("tanggal_terbit",{ascending:false}).limit(3);
     const grid = document.getElementById("beritaGrid");
     if (!data || !data.length) { grid.innerHTML='<div class="empty">Belum ada berita.</div>'; return; }
     grid.innerHTML = data.map(b => `
-      <a class="berita-card" href="index8.html?sekolah=${SEKOLAH_SLUG}">
-        ${b.foto_url ? `<img class="berita-img" src="${b.foto_url}" alt="${b.judul}" loading="lazy" onerror="this.className='berita-img-placeholder';this.innerHTML='📰';this.removeAttribute('src')"/>` : `<div class="berita-img-placeholder">📰</div>`}
+      <a class="berita-card" href="#berita">
+        ${b.foto_url ? `<img class="berita-img" src="${b.foto_url}" alt="${b.judul}" loading="lazy" onerror="this.style.display='none'"/>` : `<div class="berita-img-placeholder">📰</div>`}
         <div class="berita-body">
-          <div class="berita-cat">${b.kategori||"Berita Sekolah"}</div>
+          <div class="berita-cat">Berita Sekolah</div>
           <div class="berita-title">${b.judul}</div>
-          <div class="berita-date">${b.tanggal_publikasi ? new Date(b.tanggal_publikasi).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}) : ""}</div>
+          <div class="berita-date">${b.tanggal_terbit ? new Date(b.tanggal_terbit).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}) : ""}</div>
         </div>
       </a>`).join("");
   } catch(e){ document.getElementById("beritaGrid").innerHTML='<div class="empty">Gagal memuat berita.</div>'; }
@@ -462,7 +438,7 @@ async function loadBerita() {
 async function loadPengumuman() {
   try {
     const today = new Date().toISOString().slice(0,10);
-    const {data} = await sb.from("pengumuman").select("id,judul,isi,tanggal,tanggal_berakhir,penting").eq("madrasah_id",madrasahId).eq("aktif",true).or(`tanggal_berakhir.is.null,tanggal_berakhir.gte.${today}`).order("penting",{ascending:false}).order("tanggal",{ascending:false}).limit(4);
+    const {data} = await sb.from("pengumuman").select("id,judul,isi,tanggal,tanggal_berakhir,penting").eq("madrasah_id",madrasahId).eq("aktif",true).or(`tanggal_berakhir.is.null,tanggal_berakhir.gte.${today}`).order("penting",{ascending:false}).order("tanggal",{ascending:false}).limit(3);
     const el = document.getElementById("pgmList");
     if (!data || !data.length) { el.innerHTML='<div class="empty">Belum ada pengumuman aktif.</div>'; return; }
     el.innerHTML = data.map(p => `
@@ -533,14 +509,16 @@ function updateHeroText(idx) {
 
 // ── BANNER ADMIN (Supabase Storage) ──
 const MAX_BANNERS = 5;
-const SUPABASE_ANON = SUPABASE_KEY;
+const BANNER_URL = "https://jjpfynctfonnrwaduvds.supabase.co";
+const BANNER_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqcGZ5bmN0Zm9ubnJ3YWR1dmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcwNTI5ODIsImV4cCI6MjEwMjYyODk4Mn0.vDMzgrtiqZ5AFaIb-j20hs8XUMB7MvA9jGROHBzAmEM";
+const SUPABASE_ANON = BANNER_KEY;
 const BUCKET = "banners";
 const SLUG = SEKOLAH_SLUG;
 let bannerData = [];
 
 async function sbFetch(path, opts={}) {
   const headers = { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON, ...(opts.headers||{}) };
-  return fetch(SUPABASE_URL + path, { ...opts, headers });
+  return fetch(BANNER_URL + path, { ...opts, headers });
 }
 
 async function loadBannersFromSupabase() {
@@ -592,13 +570,13 @@ async function uploadBannerToSupabase(input) {
     const ext = file.name.split(".").pop() || "jpg";
     const fname = `${SLUG}/${Date.now()}.${ext}`;
     // Upload ke Storage
-    const upResp = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${fname}`, {
+    const upResp = await fetch(`${BANNER_URL}/storage/v1/object/${BUCKET}/${fname}`, {
       method: "POST",
       headers: { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON, "Content-Type": file.type, "x-upsert": "true" },
       body: file
     });
     if (!upResp.ok) { const e = await upResp.text(); throw new Error(e); }
-    const fotoUrl = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${fname}`;
+    const fotoUrl = `${BANNER_URL}/storage/v1/object/public/${BUCKET}/${fname}`;
     // Simpan ke tabel
     const urutan = bannerData.length + 1;
     const insResp = await sbFetch(`/rest/v1/landing_banners`, {
@@ -626,8 +604,8 @@ async function deleteBannerSupabase(id) {
     await sbFetch(`/rest/v1/landing_banners?id=eq.${id}`, { method: "DELETE" });
     // Hapus dari storage jika bisa
     if (row && row.src) {
-      const path = row.src.replace(`${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/`, "");
-      await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
+      const path = row.src.replace(`${BANNER_URL}/storage/v1/object/public/${BUCKET}/`, "");
+      await fetch(`${BANNER_URL}/storage/v1/object/${BUCKET}/${path}`, {
         method: "DELETE", headers: { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON }
       });
     }
