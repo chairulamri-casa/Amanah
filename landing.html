@@ -626,6 +626,31 @@ function showToast(msg) {
   t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 3000);
 }
+
+// ── LOAD BANNER DARI LOCALSTORAGE (halaman publik & admin) ──
+// Jalankan setelah seluruh DOM siap
+window.addEventListener("DOMContentLoaded", function() {
+  try {
+    const saved = localStorage.getItem("sdn_lambada_banners");
+    if (!saved) return;
+    const bd = JSON.parse(saved);
+    if (!bd || !bd.length) return;
+
+    // Filter yang punya src
+    const validBanners = bd.filter(function(b){ return b && b.src; });
+    if (!validBanners.length) return;
+
+    // Set slideData global lalu rebuild
+    slideData = validBanners.map(function(b){
+      return { src: b.src, caption: b.caption || "SD Negeri Lambada Klieng", sub: b.sub || "Unggul dalam Prestasi, Berkarakter Mulia, Berwawasan Lingkungan" };
+    });
+    bannerData = validBanners;
+
+    buildSlides();
+  } catch(e) {
+    console.warn("Banner localStorage error:", e);
+  }
+});
 </script>
 </body>
 </html>
