@@ -209,10 +209,10 @@ footer{background:var(--navy);border-top:1px solid rgba(200,154,46,.2);padding:3
     <div style="color:rgba(255,255,255,.7);font-size:12px;margin-bottom:14px">Klik <strong style="color:#F0C84A">+ Tambah Banner</strong> untuk upload foto/flyer. Maks 5 banner. Banner langsung tampil untuk semua pengunjung.</div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
       <div id="adminStatus" style="color:rgba(255,255,255,.5);font-size:11px">☁️ Banner tersimpan di cloud — tampil di semua perangkat.</div>
-      <button onclick="triggerAddBanner()" style="background:#C89A2E;color:#0D2137;border:none;font-size:13px;font-weight:700;padding:9px 18px;border-radius:8px;cursor:pointer">➕ Tambah Banner</button>
+      <label for="bannerFileInput" style="background:#C89A2E;color:#0D2137;border:none;font-size:13px;font-weight:700;padding:9px 18px;border-radius:8px;cursor:pointer;display:inline-block">➕ Tambah Banner</label>
     </div>
     <input type="file" id="bannerFileInput" accept="image/*" style="display:none" onchange="uploadBannerToSupabase(this)"/>
-    <div id="bannerSlots" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px"></div>
+    <div id="bannerSlots" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px"></div>
   </div>
 </section>
 
