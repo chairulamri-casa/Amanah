@@ -541,9 +541,8 @@ async function loadBannersFromSupabase() {
   } catch(e) { bannerData = []; }
   slideData = bannerData.length ? bannerData : [];
   buildSlides();
-  if (document.getElementById("adminBanner") && document.getElementById("adminBanner").style.display !== "none") {
-    renderBannerSlots();
-  }
+  // Selalu render slot jika panel admin ada di halaman
+  renderBannerSlots();
 }
 
 function renderBannerSlots() {
@@ -567,8 +566,9 @@ function renderBannerSlots() {
 }
 
 function triggerAddBanner() {
-  if (bannerData.length >= MAX_BANNERS) { showToast("⚠️ Maks 5 banner"); return; }
-  document.getElementById("bannerFileInput").click();
+  if (bannerData.length >= MAX_BANNERS) { showToast("⚠️ Maks 5 banner, hapus dulu salah satu"); return; }
+  const inp = document.getElementById("bannerFileInput");
+  if (inp) inp.click();
 }
 
 async function uploadBannerToSupabase(input) {
