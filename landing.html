@@ -190,10 +190,135 @@ footer{background:var(--navy);border-top:1px solid rgba(200,154,46,.2);padding:3
 @media(max-width:450px){
   .banner-slots{grid-template-columns:1fr 1fr}
 }
+/* ===== PUBLIK: seksi baru ===== */
+.ag-list{display:grid;gap:12px}
+.ag-item{display:flex;gap:16px;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.ag-date{flex:0 0 64px;text-align:center;background:var(--navy);color:var(--white);border-radius:12px;padding:8px 4px}
+.ag-date b{display:block;font-size:22px;line-height:1.1;color:var(--gold-light)}
+.ag-date span{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.ag-body{min-width:0}
+.ag-title{font-weight:800;font-size:15px}
+.ag-meta{font-size:12px;color:var(--muted);margin-top:3px}
+.ag-tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(10,124,92,.12);color:var(--green);margin-right:6px}
+.ag-tag.libur{background:rgba(192,57,43,.12);color:var(--red)}
+.ag-tag.non{background:rgba(200,154,46,.18);color:#8a6511}
+.pres-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.pres-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.pres-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pres-ph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,var(--navy),#1a4a7a)}
+.pres-body{padding:14px 16px}
+.pres-juara{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
+.pres-nama{font-weight:800;font-size:15px;margin:3px 0}
+.pres-sub{font-size:12px;color:var(--muted)}
+.gal2{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.gal2 div{aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--navy);position:relative}
+.gal2 img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gal2 div:hover img{transform:scale(1.06)}
+.gal2 span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(13,33,55,.85));color:#fff;font-size:11px;font-weight:700}
+.dok-list{display:grid;gap:10px}
+.dok-item{display:flex;gap:14px;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--navy)}
+.dok-item:hover{border-color:var(--gold)}
+.dok-ic{font-size:26px}
+.dok-t{font-weight:800;font-size:14px}
+.dok-s{font-size:12px;color:var(--muted)}
+.dok-go{margin-left:auto;font-weight:800;font-size:12px;color:var(--green);white-space:nowrap}
+
+/* ===== ADMIN ===== */
+body.admin-mode{background:#EEF2F6}
+body.admin-mode #publicSite{display:none}
+#admRoot{display:none;min-height:100vh;font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy)}
+body.admin-mode #admRoot{display:block}
+.adm-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0D2137,#1a4a7a 60%,#0A7C5C)}
+.adm-login-box{background:#fff;border-radius:18px;padding:30px 26px;width:100%;max-width:400px;box-shadow:var(--shadow-lg)}
+.adm-login-box h1{font-size:20px;margin:10px 0 2px;text-align:center}
+.adm-login-box p.sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:18px}
+.adm-logo{width:64px;height:64px;border-radius:50%;margin:0 auto;border:3px solid var(--gold);object-fit:cover;background:#fff}
+.adm-wrap{display:flex;min-height:100vh}
+.adm-side{width:260px;flex:0 0 260px;background:var(--navy);color:#fff;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:60;transition:transform .25s;display:flex;flex-direction:column}
+.adm-brand{display:flex;gap:10px;align-items:center;padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.adm-brand img{width:40px;height:40px;border-radius:50%;border:2px solid rgba(200,154,46,.6);background:#fff;object-fit:cover}
+.adm-brand b{display:block;font-size:13px;line-height:1.25}
+.adm-brand span{font-size:10px;color:var(--gold-light);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.adm-nav{padding:10px 10px 0;flex:1}
+.adm-grp{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);padding:14px 10px 6px}
+.adm-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.82);text-decoration:none;font-size:14px;font-weight:600;cursor:pointer}
+.adm-link:hover{background:rgba(255,255,255,.07)}
+.adm-link.on{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);font-weight:800}
+.adm-link i{font-style:normal;width:20px;text-align:center}
+.adm-foot{padding:12px 10px 16px;border-top:1px solid rgba(255,255,255,.1)}
+.adm-main{margin-left:260px;flex:1;min-width:0}
+.adm-top{background:#fff;border-bottom:1px solid var(--border);padding:12px 22px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:40}
+.adm-menu-btn{display:none;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.adm-top h2{font-size:17px;flex:1;min-width:0}
+.adm-who{text-align:right;font-size:12px;line-height:1.3;min-width:0}
+.adm-who b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.adm-who span{color:var(--muted)}
+.adm-body{padding:22px;max-width:1100px}
+.adm-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px}
+.adm-card h3{font-size:15px;margin-bottom:10px}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.adm-stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer}
+.adm-stat:hover{border-color:var(--gold)}
+.adm-stat b{display:block;font-size:26px;line-height:1.1}
+.adm-stat span{font-size:12px;color:var(--muted);font-weight:600}
+.adm-hello{background:linear-gradient(135deg,var(--navy),#1a4a7a);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:18px}
+.adm-hello h2{font-size:19px}
+.adm-hello p{font-size:13px;opacity:.8;margin-top:4px}
+.adm-check{list-style:none}
+.adm-check li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.adm-check li:last-child{border:0}
+.adm-check .ok{color:var(--green);font-weight:800}
+.adm-check .no{color:var(--muted)}
+.adm-check a{margin-left:auto;font-size:12px;font-weight:800;color:var(--gold);cursor:pointer;text-decoration:none;white-space:nowrap}
+.adm-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.adm-bar p{font-size:13px;color:var(--muted);min-width:0;flex:1}
+.adm-btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.adm-btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy)}
+.adm-btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--border)}
+.adm-btn.red{background:#fff;color:var(--red);border:1px solid rgba(192,57,43,.35)}
+.adm-btn.sm{padding:6px 12px;font-size:12px}
+.adm-btn:disabled{opacity:.5;cursor:wait}
+.adm-tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:14px}
+.adm-table{width:100%;border-collapse:collapse;font-size:13px}
+.adm-table th{text-align:left;padding:11px 14px;background:#F4F7FA;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.adm-table td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:middle}
+.adm-table td.act{white-space:nowrap;text-align:right}
+.adm-thumb{width:56px;height:40px;border-radius:7px;object-fit:cover;background:#dde5ee}
+.adm-badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(10,124,92,.12);color:var(--green)}
+.adm-badge.off{background:#eee;color:#888}
+.adm-badge.warn{background:rgba(192,57,43,.12);color:var(--red)}
+.adm-empty{text-align:center;padding:36px 16px;color:var(--muted);font-size:14px}
+.adm-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.adm-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.adm-f.full{grid-column:1/-1}
+.adm-f label{font-size:12px;font-weight:800}
+.adm-f small{font-size:11px;color:var(--muted)}
+.adm-in{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--navy);background:#fff}
+.adm-in:focus{outline:2px solid var(--gold);outline-offset:-1px}
+textarea.adm-in{resize:vertical;min-height:90px}
+.adm-chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.adm-prev{max-width:240px;border-radius:10px;border:1px solid var(--border);margin-top:6px}
+.adm-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.adm-note{background:#FFF8E6;border:1px solid rgba(200,154,46,.45);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+.adm-note.err{background:#FDECEA;border-color:rgba(192,57,43,.4)}
+.adm-scrim{display:none}
+@media(max-width:860px){
+  .adm-side{transform:translateX(-100%)}
+  body.adm-open .adm-side{transform:none}
+  body.adm-open .adm-scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55}
+  .adm-main{margin-left:0}
+  .adm-menu-btn{display:block}
+  .adm-body{padding:14px}
+  .adm-top{padding:10px 14px}
+  .adm-form{grid-template-columns:1fr}
+  .adm-who{display:none}
+}
+
 </style>
 </head>
 <body>
 
+<div id="publicSite">
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
@@ -207,35 +332,6 @@ footer{background:var(--navy);border-top:1px solid rgba(200,154,46,.2);padding:3
     <a class="nav-btn" href="index8.html?sekolah=sdn-lambada-klieng">Masuk Portal →</a>
   </div>
 </nav>
-
-<!-- ADMIN PANEL (tampil hanya jika ?admin=1) -->
-<script>
-if(location.search.indexOf('admin=1')>-1){
-  var _ap = sessionStorage.getItem('adminPass');
-  if(!_ap){_ap = prompt('🔐 Password Admin:');}
-  if(_ap === 'SDNLambada2025'){
-    sessionStorage.setItem('adminPass','SDNLambada2025');
-    document.write('<style>#adminBanner{display:block!important}</style>');
-  } else {
-    alert('❌ Password salah!');
-    history.replaceState(null,'',location.pathname);
-  }
-}
-</script>
-<section id="adminBanner" style="display:none;background:#0D2137;padding:20px 24px;border-bottom:2px solid #C89A2E;margin-top:60px">
-  <div style="max-width:1100px;margin:0 auto">
-    <div style="background:rgba(200,154,46,.2);border:1px solid rgba(200,154,46,.5);border-radius:10px;padding:12px 16px;margin-bottom:16px;color:#F0C84A;font-size:13px;font-weight:700">
-      🛠️ MODE ADMIN — Kelola Banner Hero
-    </div>
-    <div style="color:rgba(255,255,255,.7);font-size:12px;margin-bottom:14px">Klik <strong style="color:#F0C84A">+ Tambah Banner</strong> untuk upload foto/flyer. Maks 5 banner. Banner langsung tampil untuk semua pengunjung.</div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
-      <div id="adminStatus" style="color:rgba(255,255,255,.5);font-size:11px">☁️ Banner tersimpan di cloud — tampil di semua perangkat.</div>
-      <label for="bannerFileInput" style="background:#C89A2E;color:#0D2137;border:none;font-size:13px;font-weight:700;padding:9px 18px;border-radius:8px;cursor:pointer;display:inline-block">➕ Tambah Banner</label>
-    </div>
-    <input type="file" id="bannerFileInput" accept="image/*" style="display:none" onchange="uploadBannerToSupabase(this)"/>
-    <div id="bannerSlots" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px"></div>
-  </div>
-</section>
 
 <!-- HERO BANNER -->
 <section class="hero" style="margin-top:0">
@@ -297,8 +393,40 @@ if(location.search.indexOf('admin=1')>-1){
   </div>
 </section>
 
+<!-- AGENDA -->
+<section class="section" id="agenda" style="display:none;background:var(--white)">
+  <div class="section-inner">
+    <div class="section-head"><div><h2 class="section-title">Agenda <span>Kegiatan</span></h2><p class="section-desc">Jadwal kegiatan sekolah yang akan datang</p></div></div>
+    <div class="ag-list" id="agendaList"></div>
+  </div>
+</section>
+
+<!-- PRESTASI -->
+<section class="section" id="prestasi" style="display:none">
+  <div class="section-inner">
+    <div class="section-head"><div><h2 class="section-title">🏆 <span>Prestasi</span></h2><p class="section-desc">Capaian membanggakan siswa dan sekolah</p></div></div>
+    <div class="pres-grid" id="prestasiGrid"></div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section class="section" id="galeri" style="display:none;background:var(--white)">
+  <div class="section-inner">
+    <div class="section-head"><div><h2 class="section-title">Galeri <span>Foto</span></h2><p class="section-desc">Momen kegiatan di SDN Lambada Klieng</p></div></div>
+    <div class="gal2" id="galeriGrid2"></div>
+  </div>
+</section>
+
+<!-- DOKUMEN -->
+<section class="section" id="dokumen" style="display:none">
+  <div class="section-inner">
+    <div class="section-head"><div><h2 class="section-title">Dokumen &amp; <span>Unduhan</span></h2><p class="section-desc">Formulir, surat edaran, dan panduan</p></div></div>
+    <div class="dok-list" id="dokList"></div>
+  </div>
+</section>
+
 <!-- PROFIL SEKOLAH -->
-<section class="section" style="background:var(--white)" id="profil">
+<section class="section" id="profil">
   <div class="section-inner">
     <div class="section-head">
       <div>
@@ -331,6 +459,10 @@ if(location.search.indexOf('admin=1')>-1){
       <ul class="footer-links">
         <li><a href="#berita">Berita</a></li>
         <li><a href="#pengumuman">Pengumuman</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#prestasi">Prestasi</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#dokumen">Dokumen</a></li>
         <li><a href="#profil">Profil Sekolah</a></li>
       </ul>
     </div>
@@ -339,6 +471,7 @@ if(location.search.indexOf('admin=1')>-1){
       <ul class="footer-links">
         <li><a href="index8.html?sekolah=sdn-lambada-klieng">Masuk Portal</a></li>
         <li><a href="index8.html?sekolah=sdn-lambada-klieng#kerja">Jurnal Harian</a></li>
+        <li><a href="#/admin">Admin Website</a></li>
       </ul>
     </div>
   </div>
@@ -347,6 +480,9 @@ if(location.search.indexOf('admin=1')>-1){
     <div class="footer-powered">⚡ Powered by AMANAH</div>
   </div>
 </footer>
+
+</div><!-- /publicSite -->
+<div id="admRoot"></div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -371,7 +507,7 @@ let slideTimer = null;
 
 // ── INIT ──
 document.getElementById("footerYear").textContent = new Date().getFullYear();
-// banner dimuat via DOMContentLoaded → loadBannersFromSupabase()
+// banner dimuat via DOMContentLoaded → loadBanners();
 loadData();
 
 async function loadData() {
@@ -405,7 +541,7 @@ async function loadData() {
     return;
   }
 
-  await Promise.all([loadStats(), loadBerita(), loadPengumuman()]);
+  await Promise.all([loadStats(), loadBerita(), loadPengumuman(), loadAgenda(), loadPrestasi(), loadGaleriPublik(), loadDokumen()]);
 }
 
 async function loadStats() {
@@ -465,18 +601,6 @@ async function loadPengumuman() {
   } catch(e){ document.getElementById("pgmList").innerHTML='<div class="empty">Gagal memuat pengumuman.</div>'; }
 }
 
-async function loadGaleri() {
-  try {
-    const {data} = await sb.from("galeri").select("id,judul,foto_url,tanggal").eq("madrasah_id",madrasahId).eq("aktif",true).order("tanggal",{ascending:false}).limit(8);
-    const el = document.getElementById("galeriGrid");
-    if (!data || !data.length) { el.innerHTML='<div class="empty">Belum ada foto galeri.</div>'; return; }
-    el.innerHTML = data.map(g => `
-      <div class="galeri-item" onclick="openLightbox('${g.foto_url}','${g.judul||""}')">
-        ${g.foto_url ? `<img src="${g.foto_url}" alt="${g.judul||""}" loading="lazy"/>` : `<div class="galeri-placeholder">📷</div>`}
-      </div>`).join("");
-  } catch(e){ document.getElementById("galeriGrid").innerHTML='<div class="empty">Belum ada galeri.</div>'; }
-}
-
 // ── HERO SLIDESHOW ──
 function buildSlides() {
   const container = document.getElementById("heroSlides");
@@ -518,134 +642,9 @@ function updateHeroText(idx) {
   document.getElementById("heroSub").textContent = s.sub || "Unggul dalam Prestasi, Berkarakter Mulia, Berwawasan Lingkungan";
 }
 
-// ── BANNER ADMIN (Supabase Storage) ──
-const MAX_BANNERS = 5;
+// ── PROYEK BANNER LAMA (hanya cadangan baca, sebelum banner dipindah ke Amanah) ──
 const BANNER_URL = "https://jjpfynctfonnrwaduvds.supabase.co";
 const BANNER_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqcGZ5bmN0Zm9ubnJ3YWR1dmRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcwNTI5ODIsImV4cCI6MjEwMjYyODk4Mn0.vDMzgrtiqZ5AFaIb-j20hs8XUMB7MvA9jGROHBzAmEM";
-const SUPABASE_ANON = BANNER_KEY;
-const BUCKET = "banners";
-const SLUG = SEKOLAH_SLUG;
-let bannerData = [];
-
-async function sbFetch(path, opts={}) {
-  const headers = { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON, ...(opts.headers||{}) };
-  return fetch(BANNER_URL + path, { ...opts, headers });
-}
-
-async function loadBannersFromSupabase() {
-  try {
-    const r = await sbFetch(`/rest/v1/landing_banners?sekolah_slug=eq.${SLUG}&aktif=eq.true&order=urutan.asc&select=id,foto_url,caption,sub`);
-    if (!r.ok) throw new Error("fetch error");
-    const rows = await r.json();
-    bannerData = rows.map(row => ({ id: row.id, src: row.foto_url, caption: row.caption || "SD Negeri Lambada Klieng", sub: row.sub || "" }));
-  } catch(e) { bannerData = []; }
-  slideData = bannerData.length ? bannerData : [];
-  buildSlides();
-  // Selalu render slot jika panel admin ada di halaman
-  renderBannerSlots();
-}
-
-function renderBannerSlots() {
-  const el = document.getElementById("bannerSlots");
-  if (!el) return;
-  let html = "";
-  bannerData.forEach((b, i) => {
-    html += `<div style="position:relative;border-radius:10px;overflow:hidden;border:2px solid rgba(200,154,46,.6);aspect-ratio:16/9;background:#0a1929">
-      <img src="${b.src}" alt="Banner ${i+1}" style="width:100%;height:100%;object-fit:cover"/>
-      <button onclick="deleteBannerSupabase('${b.id}')" style="position:absolute;top:6px;right:6px;background:rgba(192,57,43,.9);color:white;border:none;border-radius:50%;width:26px;height:26px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
-      <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(13,33,55,.8);color:rgba(255,255,255,.8);font-size:10px;padding:4px 8px">Slot ${i+1}</div>
-    </div>`;
-  });
-  if (bannerData.length < MAX_BANNERS) {
-    html += `<div onclick="triggerAddBanner()" style="border-radius:10px;border:2px dashed rgba(200,154,46,.4);aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:rgba(200,154,46,.05);color:rgba(200,154,46,.7)">
-      <div style="font-size:32px;line-height:1">+</div>
-      <div style="font-size:11px;margin-top:4px">Tambah Banner</div>
-    </div>`;
-  }
-  el.innerHTML = html;
-}
-
-function triggerAddBanner() {
-  if (bannerData.length >= MAX_BANNERS) { showToast("⚠️ Maks 5 banner, hapus dulu salah satu"); return; }
-  const inp = document.getElementById("bannerFileInput");
-  if (inp) inp.click();
-}
-
-async function uploadBannerToSupabase(input) {
-  const file = input.files[0];
-  input.value = "";
-  if (!file) return;
-  if (file.size > 5*1024*1024) { showToast("⚠️ Ukuran file maks 5MB"); return; }
-  setAdminStatus("⏳ Mengupload...");
-  try {
-    const ext = file.name.split(".").pop() || "jpg";
-    const fname = `${SLUG}/${Date.now()}.${ext}`;
-    // Upload ke Storage
-    const upResp = await fetch(`${BANNER_URL}/storage/v1/object/${BUCKET}/${fname}`, {
-      method: "POST",
-      headers: { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON, "Content-Type": file.type, "x-upsert": "true" },
-      body: file
-    });
-    if (!upResp.ok) { const e = await upResp.text(); throw new Error(e); }
-    const fotoUrl = `${BANNER_URL}/storage/v1/object/public/${BUCKET}/${fname}`;
-    // Simpan ke tabel
-    const urutan = bannerData.length + 1;
-    const insResp = await sbFetch(`/rest/v1/landing_banners`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Prefer": "return=representation" },
-      body: JSON.stringify({ sekolah_slug: SLUG, urutan, foto_url: fotoUrl, caption: "SD Negeri Lambada Klieng", sub: "Unggul dalam Prestasi, Berkarakter Mulia, Berwawasan Lingkungan", aktif: true })
-    });
-    if (!insResp.ok) throw new Error("insert error");
-    showToast("✅ Banner berhasil diupload!");
-    setAdminStatus("☁️ Banner tersimpan di cloud — tampil di semua perangkat.");
-    await loadBannersFromSupabase();
-  } catch(e) {
-    showToast("❌ Gagal upload: " + e.message);
-    setAdminStatus("⚠️ Upload gagal. Coba lagi.");
-  }
-}
-
-async function deleteBannerSupabase(id) {
-  if (!confirm("Hapus banner ini?")) return;
-  setAdminStatus("⏳ Menghapus...");
-  try {
-    // Cari foto_url dulu
-    const row = bannerData.find(b => b.id === id);
-    // Hapus dari tabel
-    await sbFetch(`/rest/v1/landing_banners?id=eq.${id}`, { method: "DELETE" });
-    // Hapus dari storage jika bisa
-    if (row && row.src) {
-      const path = row.src.replace(`${BANNER_URL}/storage/v1/object/public/${BUCKET}/`, "");
-      await fetch(`${BANNER_URL}/storage/v1/object/${BUCKET}/${path}`, {
-        method: "DELETE", headers: { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON }
-      });
-    }
-    showToast("🗑️ Banner dihapus");
-    setAdminStatus("☁️ Banner tersimpan di cloud — tampil di semua perangkat.");
-    await loadBannersFromSupabase();
-  } catch(e) { showToast("❌ Gagal hapus: " + e.message); }
-}
-
-function setAdminStatus(msg) {
-  const el = document.getElementById("adminStatus");
-  if (el) el.textContent = msg;
-}
-
-// Tampilkan panel admin jika ada ?admin=1 di URL + render slot banner
-(function(){
-  try {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get("admin") === "1") {
-      var el = document.getElementById("adminBanner");
-      if (el) {
-        el.style.cssText = "display:block!important";
-        el.removeAttribute("hidden");
-      }
-      document.body.classList.add("is-admin");
-      // Slot akan dirender setelah loadBannersFromSupabase() selesai
-    }
-  } catch(e) {}
-})();
 
 // ── LIGHTBOX ──
 function openLightbox(src, alt) {
@@ -669,8 +668,401 @@ function showToast(msg) {
 
 // ── LOAD BANNER DARI SUPABASE (halaman publik & admin) ──
 window.addEventListener("DOMContentLoaded", function() {
-  loadBannersFromSupabase();
+  loadBanners();
 });
+
+// ================= ADMIN & BAGIAN BARU =================
+// ================= HELPER =================
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayStr = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtTgl = (v, short) => { if(!v) return ""; const d=new Date(String(v).length<=10 ? v+"T00:00:00" : v); return isNaN(d)?"":d.toLocaleDateString("id-ID",{day:"numeric",month:short?"short":"long",year:"numeric"}); };
+const taNow = () => { const d=new Date(); return d.getMonth()>=6 ? d.getFullYear() : d.getFullYear()-1; };
+const sortBy = (arr, key, asc) => arr.slice().sort((a,b)=>{ const x=a[key]??"", y=b[key]??""; return (x<y?-1:x>y?1:0)*(asc?1:-1); });
+const sortAny = (arr, keys, asc) => { const k = keys.find(k=>arr.some(r=>r[k]!=null)); return k ? sortBy(arr,k,asc) : arr; };
+
+// ================= BAGIAN PUBLIK BARU =================
+async function loadAgenda(){
+  const sec=$("agenda"); if(!sec) return;
+  try{
+    const {data}=await sb.from("kalender_akademik").select("*").eq("madrasah_id",madrasahId);
+    const t=todayStr();
+    const rows=sortBy((data||[]).filter(r=>(r.tanggal_selesai||r.tanggal_mulai)>=t),"tanggal_mulai",true).slice(0,5);
+    if(!rows.length){sec.style.display="none";return;}
+    $("agendaList").innerHTML=rows.map(r=>{
+      const d=new Date(r.tanggal_mulai+"T00:00:00");
+      const jc=r.jenis==="Libur"?"libur":r.jenis==="Non-Akademik"?"non":"";
+      return `<div class="ag-item"><div class="ag-date"><b>${d.getDate()}</b><span>${d.toLocaleDateString("id-ID",{month:"short"})}</span></div>
+      <div class="ag-body"><div class="ag-title">${esc(r.nama_kegiatan)}</div>
+      <div class="ag-meta"><span class="ag-tag ${jc}">${esc(r.jenis||"Kegiatan")}</span>${fmtTgl(r.tanggal_mulai)}${r.tanggal_selesai&&r.tanggal_selesai!==r.tanggal_mulai?" – "+fmtTgl(r.tanggal_selesai):""}</div></div></div>`;
+    }).join("");
+    sec.style.display="";
+  }catch(e){sec.style.display="none";}
+}
+async function loadPrestasi(){
+  const sec=$("prestasi"); if(!sec) return;
+  try{
+    const {data}=await sb.from("prestasi").select("*").eq("madrasah_id",madrasahId);
+    const rows=sortBy(data||[],"tanggal",false).slice(0,6);
+    if(!rows.length){sec.style.display="none";return;}
+    $("prestasiGrid").innerHTML=rows.map(r=>`<div class="pres-card">
+      ${r.foto_url?`<img src="${esc(r.foto_url)}" alt="${esc(r.nama_prestasi)}" loading="lazy" onerror="this.outerHTML='<div class=pres-ph>🏆</div>'">`:`<div class="pres-ph">🏆</div>`}
+      <div class="pres-body"><div class="pres-juara">${esc(r.juara||"Prestasi")} · ${esc(r.tingkat||"")}</div>
+      <div class="pres-nama">${esc(r.nama_prestasi)}</div>
+      <div class="pres-sub">${esc(r.nama_siswa||"")}${r.tanggal?" · "+fmtTgl(r.tanggal,true):""}</div></div></div>`).join("");
+    sec.style.display="";
+  }catch(e){sec.style.display="none";}
+}
+async function loadGaleriPublik(){
+  const sec=$("galeri"); if(!sec) return;
+  try{
+    const {data}=await sb.from("galeri").select("*").eq("madrasah_id",madrasahId);
+    const rows=sortAny(data||[],["created_at","tanggal"],false).filter(r=>r.foto_url).slice(0,8);
+    if(!rows.length){sec.style.display="none";return;}
+    window._gal=rows;
+    $("galeriGrid2").innerHTML=rows.map((r,i)=>`<div onclick="openLightbox(window._gal[${i}].foto_url,window._gal[${i}].judul||'')"><img src="${esc(r.foto_url)}" alt="${esc(r.judul||"")}" loading="lazy">${r.judul?`<span>${esc(r.judul)}</span>`:""}</div>`).join("");
+    sec.style.display="";
+  }catch(e){sec.style.display="none";}
+}
+async function loadDokumen(){
+  const sec=$("dokumen"); if(!sec) return;
+  try{
+    const {data,error}=await sb.from("dokumen_sekolah").select("*").eq("madrasah_id",madrasahId);
+    if(error) throw error;
+    const rows=sortBy(data||[],"created_at",false).slice(0,8);
+    if(!rows.length){sec.style.display="none";return;}
+    $("dokList").innerHTML=rows.map(r=>`<a class="dok-item" href="${esc(r.file_url)}" target="_blank" rel="noopener"><div class="dok-ic">📄</div><div><div class="dok-t">${esc(r.judul)}</div><div class="dok-s">${esc(r.kategori||"Dokumen")}${r.deskripsi?" · "+esc(r.deskripsi):""}</div></div><div class="dok-go">Unduh ↓</div></a>`).join("");
+    sec.style.display="";
+  }catch(e){sec.style.display="none";}
+}
+
+// ================= BANNER PUBLIK =================
+async function loadBanners(){
+  let rows=[];
+  try{
+    const {data,error}=await sb.from("landing_banners").select("*").eq("madrasah_id",madrasahId).eq("aktif",true);
+    if(!error&&data) rows=sortBy(data,"urutan",true);
+  }catch(e){}
+  if(!rows.length){ // cadangan: proyek banner lama
+    try{
+      const r=await fetch(`${BANNER_URL}/rest/v1/landing_banners?sekolah_slug=eq.${SEKOLAH_SLUG}&aktif=eq.true&order=urutan.asc&select=foto_url,caption,sub`,{headers:{apikey:BANNER_KEY,Authorization:"Bearer "+BANNER_KEY}});
+      if(r.ok) rows=await r.json();
+    }catch(e){}
+  }
+  slideData=rows.map(x=>({src:x.foto_url,caption:x.caption||"SD Negeri Lambada Klieng",sub:x.sub||""}));
+  buildSlides();
+}
+
+// ================= ADMIN: STATE & ROUTER =================
+const A = { ready:false, session:null, peg:null, sup:null, nama:"", peran:"", view:"list", editing:null, pending:{} };
+const BUCKET_BASE = SUPABASE_URL + "/storage/v1/object/public/";
+const MENU = [
+  {g:"Utama", items:[["dasbor","🏠","Dasbor"]]},
+  {g:"Konten website", items:[["banner","🖼️","Banner"],["berita","📰","Berita"],["pengumuman","📢","Pengumuman"],["galeri","📷","Galeri foto"],["agenda","🗓️","Agenda kegiatan"],["prestasi","🏆","Prestasi"],["dokumen","📄","Dokumen & unduhan"]]},
+  {g:"Sekolah", items:[["profil","🏫","Profil sekolah"]]},
+  {g:"Pengaturan", items:[["akun","⚙️","Akun & kata sandi"]]}
+];
+const KAT_GALERI=["Kegiatan","Akademik","Fasilitas","Prestasi","Alumni"];
+const TINGKAT=["Kecamatan","Kabupaten/Kota","Provinsi","Nasional","Internasional"];
+const KAT_DOK=["Surat Edaran","Formulir","Panduan","Laporan","Lainnya"];
+
+const MODS = {
+  banner:{label:"Banner",icon:"🖼️",table:"landing_banners",bucket:"landing-banners",sort:["urutan",true],
+    info:"Foto besar di bagian atas website (maks. 5 disarankan, rasio lebar 16:9). Urutan 1 tampil pertama.",
+    cols:[["foto_url","Foto","img"],["caption","Judul"],["urutan","Urutan"],["aktif","Status","bool"]],
+    fields:[{k:"foto_url",l:"Foto banner",t:"image",req:1,full:1},{k:"caption",l:"Judul besar",t:"text",def:"SD Negeri Lambada Klieng"},{k:"urutan",l:"Urutan tampil",t:"number",def:1},{k:"sub",l:"Teks kecil di bawah judul",t:"text",full:1,def:"Unggul dalam Prestasi, Berkarakter Mulia, Berwawasan Lingkungan"},{k:"aktif",l:"Tampilkan di website",t:"check",def:true}]},
+  berita:{label:"Berita",icon:"📰",table:"berita",bucket:"berita-foto",sort:["tanggal_terbit",false],
+    info:"Berita tampil 3 terbaru di halaman depan website.",
+    cols:[["foto_url","Foto","img"],["judul","Judul"],["tanggal_terbit","Tanggal","date"]],
+    fields:[{k:"judul",l:"Judul berita",t:"text",req:1,full:1},{k:"tanggal_terbit",l:"Tanggal terbit",t:"date",def:"today"},{k:"foto_url",l:"Foto (opsional)",t:"image"},{k:"konten",l:"Isi berita",t:"textarea",rows:9,req:1,full:1}],
+    extra:()=>({pegawai_id:A.peg?.id||null,penulis_nama:A.nama})},
+  pengumuman:{label:"Pengumuman",icon:"📢",table:"pengumuman",sort:["tanggal",false],
+    info:"Pengumuman aktif tampil 3 teratas. Beri tanggal berakhir agar otomatis hilang.",
+    cols:[["judul","Judul"],["tanggal","Tanggal","date"],["penting","Penting","bool2"],["aktif","Status","bool"]],
+    fields:[{k:"judul",l:"Judul",t:"text",req:1,full:1},{k:"isi",l:"Isi pengumuman",t:"textarea",rows:5,full:1},{k:"tanggal",l:"Tanggal",t:"date",def:"today"},{k:"tanggal_berakhir",l:"Berakhir pada (opsional)",t:"date"},{k:"penting",l:"Tandai PENTING (merah)",t:"check",def:false},{k:"aktif",l:"Aktif / tampil",t:"check",def:true}],
+    extra:()=>({dibuat_oleh:A.peg?.id||null})},
+  galeri:{label:"Galeri foto",icon:"📷",table:"galeri",bucket:"galeri-foto",sort:["created_at",false],
+    info:"8 foto terbaru tampil di website.",
+    cols:[["foto_url","Foto","img"],["judul","Judul"],["kategori","Kategori"]],
+    fields:[{k:"foto_url",l:"Foto",t:"image",req:1,full:1},{k:"judul",l:"Judul / keterangan singkat",t:"text",req:1},{k:"kategori",l:"Kategori",t:"select",opts:KAT_GALERI,def:"Kegiatan"},{k:"deskripsi",l:"Deskripsi (opsional)",t:"textarea",rows:3,full:1}]},
+  agenda:{label:"Agenda kegiatan",icon:"🗓️",table:"kalender_akademik",sort:["tanggal_mulai",false],
+    info:"Agenda yang akan datang (maks. 5) tampil di website. Data sama dengan Kalender Akademik di portal.",
+    cols:[["nama_kegiatan","Kegiatan"],["tanggal_mulai","Mulai","date"],["tanggal_selesai","Selesai","date"],["jenis","Jenis"]],
+    fields:[{k:"nama_kegiatan",l:"Nama kegiatan",t:"text",req:1,full:1},{k:"tanggal_mulai",l:"Tanggal mulai",t:"date",req:1,def:"today"},{k:"tanggal_selesai",l:"Tanggal selesai (opsional)",t:"date"},{k:"jenis",l:"Jenis",t:"select",opts:["Akademik","Non-Akademik","Libur"],def:"Akademik"},{k:"tahun_ajaran",l:"Tahun ajaran (mis. 2026)",t:"number",def:"ta"},{k:"deskripsi",l:"Keterangan (opsional)",t:"textarea",rows:3,full:1}]},
+  prestasi:{label:"Prestasi",icon:"🏆",table:"prestasi",bucket:"prestasi-foto",sort:["tanggal",false],
+    info:"6 prestasi terbaru tampil di website.",
+    cols:[["foto_url","Foto","img"],["nama_prestasi","Prestasi"],["nama_siswa","Peraih"],["tingkat","Tingkat"],["tanggal","Tanggal","date"]],
+    fields:[{k:"nama_prestasi",l:"Nama lomba / prestasi",t:"text",req:1,full:1},{k:"juara",l:"Juara (mis. Juara 1)",t:"text"},{k:"nama_siswa",l:"Nama siswa / tim",t:"text"},{k:"tingkat",l:"Tingkat",t:"select",opts:TINGKAT,def:"Kabupaten/Kota"},{k:"tanggal",l:"Tanggal",t:"date",def:"today"},{k:"foto_url",l:"Foto (opsional)",t:"image"},{k:"deskripsi",l:"Keterangan (opsional)",t:"textarea",rows:3,full:1}],
+    extra:()=>({pegawai_id:A.peg?.id||null})},
+  dokumen:{label:"Dokumen & unduhan",icon:"📄",table:"dokumen_sekolah",bucket:"dokumen-sekolah",sort:["created_at",false],
+    info:"File yang bisa diunduh pengunjung (PDF, Word, Excel; maks. 10 MB).",
+    cols:[["judul","Judul"],["kategori","Kategori"],["file_nama","File"]],
+    fields:[{k:"judul",l:"Judul dokumen",t:"text",req:1,full:1},{k:"kategori",l:"Kategori",t:"select",opts:KAT_DOK,def:"Surat Edaran"},{k:"file_url",l:"Berkas",t:"file",req:1},{k:"deskripsi",l:"Keterangan singkat (opsional)",t:"text",full:1}]}
+};
+
+function admEnter(){
+  document.body.classList.add("admin-mode");
+  document.title = "Admin — SD Negeri Lambada Klieng";
+  admBoot();
+}
+function admLeave(){
+  document.body.classList.remove("admin-mode","adm-open");
+  document.title = "SD Negeri Lambada Klieng";
+}
+function admRoute(){ return (location.hash.replace(/^#\/admin\/?/,"")||"dasbor").split("?")[0]; }
+function onHash(){
+  if(location.hash.indexOf("#/admin")===0){ admEnter(); }
+  else if(document.body.classList.contains("admin-mode")){ admLeave(); }
+}
+window.addEventListener("hashchange", onHash);
+
+async function admBoot(){
+  const root=$("admRoot");
+  if(A.ready){ return admRender(); }
+  root.innerHTML='<div class="adm-login"><div class="adm-login-box"><p class="sub">Memuat…</p></div></div>';
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){ return admLogin(); }
+  await admProfile(session);
+}
+function logoSrc(){ const n=$("navLogo"); return n?n.src:""; }
+function admLogin(msg){
+  A.ready=false;
+  $("admRoot").innerHTML=`<div class="adm-login"><form class="adm-login-box" id="admLoginForm">
+    <img class="adm-logo" src="${logoSrc()}" alt="">
+    <h1>Admin Website Sekolah</h1><p class="sub">SD Negeri Lambada Klieng</p>
+    ${msg?`<div class="adm-note err">${esc(msg)}</div>`:""}
+    <div class="adm-f"><label>NIP / Email</label><input class="adm-in" id="admNip" autocomplete="username" required></div>
+    <div class="adm-f" style="margin-top:12px"><label>Kata sandi</label><input class="adm-in" id="admPw" type="password" autocomplete="current-password" required></div>
+    <button class="adm-btn gold" style="width:100%;margin-top:18px;padding:12px" id="admLoginBtn">Masuk</button>
+    <p class="sub" style="margin-top:14px">Gunakan akun yang sama dengan Portal Amanah.<br><a href="#" style="color:var(--gold);font-weight:700">← Kembali ke website</a></p>
+  </form></div>`;
+  $("admLoginForm").onsubmit=async e=>{
+    e.preventDefault();
+    const v=$("admNip").value.trim(), pw=$("admPw").value;
+    const email=v.indexOf("@")>-1?v:v+"@pegawai.local";
+    $("admLoginBtn").disabled=true; $("admLoginBtn").textContent="Memeriksa…";
+    const {data,error}=await sb.auth.signInWithPassword({email,password:pw});
+    if(error){ return admLogin("NIP atau kata sandi salah."); }
+    await admProfile(data.session);
+  };
+}
+async function admProfile(session){
+  A.session=session;
+  const uid=session.user.id;
+  try{ const r=await sb.from("pegawai").select("*").eq("user_id",uid).eq("madrasah_id",madrasahId).maybeSingle(); A.peg=r.data||null; }catch(e){A.peg=null;}
+  try{ const r=await sb.from("superadmin").select("*").eq("user_id",uid).eq("aktif",true).maybeSingle(); A.sup=r.data||null; }catch(e){A.sup=null;}
+  const ok=(A.peg&&A.peg.role==="admin")||A.sup;
+  if(!ok){
+    A.ready=false;
+    $("admRoot").innerHTML=`<div class="adm-login"><div class="adm-login-box" style="text-align:center">
+      <div style="font-size:44px">🔒</div><h1>Akses belum tersedia</h1>
+      <p class="sub">${A.peg?"Akun Anda terdaftar sebagai pegawai, tetapi belum berperan <b>admin</b> di sekolah ini.":"Akun ini belum terdaftar sebagai pegawai SD Negeri Lambada Klieng."}<br>Hubungi operator sekolah untuk diberi peran admin di Portal Amanah.</p>
+      <button class="adm-btn" onclick="admLogout()">Keluar</button></div></div>`;
+    return;
+  }
+  A.nama=A.peg?.nama_lengkap||A.peg?.nama||A.sup?.nama||session.user.email||"Admin";
+  A.peran=A.sup?"Superadmin":"Admin sekolah";
+  A.ready=true;
+  admRender();
+}
+async function admLogout(){ await sb.auth.signOut(); A.ready=false; A.session=null; admLogin(); }
+
+// ================= ADMIN: KERANGKA =================
+function admRender(){
+  if(!A.ready) return;
+  const r=admRoute();
+  const mod=MODS[r];
+  let title="Dasbor";
+  MENU.forEach(g=>g.items.forEach(i=>{ if(i[0]===r) title=i[2]; }));
+  const nav=MENU.map(g=>`<div class="adm-grp">${g.g}</div>`+g.items.map(i=>`<a class="adm-link${i[0]===r?" on":""}" href="#/admin/${i[0]}"><i>${i[1]}</i>${i[2]}</a>`).join("")).join("");
+  $("admRoot").innerHTML=`<div class="adm-wrap">
+    <aside class="adm-side">
+      <div class="adm-brand"><img src="${logoSrc()}" alt=""><div><b>SD Negeri Lambada Klieng</b><span>Admin website</span></div></div>
+      <div class="adm-nav">${nav}</div>
+      <div class="adm-foot"><a class="adm-link" href="#" target="_self"><i>🌐</i>Lihat website</a><a class="adm-link" style="cursor:pointer" onclick="admLogout()"><i>🚪</i>Keluar</a></div>
+    </aside>
+    <div class="adm-scrim" onclick="document.body.classList.remove('adm-open')"></div>
+    <div class="adm-main">
+      <div class="adm-top"><button class="adm-menu-btn" onclick="document.body.classList.add('adm-open')">☰ Menu</button><h2>${title}</h2>
+        <div class="adm-who"><b>${esc(A.nama)}</b><span>${A.peran}</span></div></div>
+      <div class="adm-body" id="admBody"></div>
+    </div></div>`;
+  document.body.classList.remove("adm-open");
+  window.scrollTo(0,0);
+  A.view="list"; A.editing=null; A.pending={};
+  if(mod) admList(r);
+  else if(r==="profil") admProfil();
+  else if(r==="akun") admAkun();
+  else admDasbor();
+}
+function admToast(m){ showToast(m); }
+function admErr(e){
+  const m=(e&&e.message)||String(e);
+  if(e&&(e.code==="42501"||/row-level security|permission|policy/i.test(m))) return "Ditolak oleh basis data (izin). Pastikan file SQL admin sudah dijalankan di Supabase Amanah.";
+  if(/relation .* does not exist|schema cache|Could not find the table/i.test(m)) return "Tabel belum dibuat. Jalankan file SQL admin di Supabase Amanah dahulu.";
+  return m;
+}
+
+// ================= ADMIN: DASBOR =================
+async function admDasbor(){
+  const b=$("admBody");
+  const cnt=async(t,f)=>{ try{ let q=sb.from(t).select("id",{count:"exact",head:true}).eq("madrasah_id",madrasahId); if(f) q=f(q); const {count,error}=await q; return error?null:count; }catch(e){return null;} };
+  const [berita,pgm,galeri,agenda,prestasi,dok,banner]=await Promise.all([
+    cnt("berita"),cnt("pengumuman",q=>q.eq("aktif",true)),cnt("galeri"),cnt("kalender_akademik",q=>q.gte("tanggal_mulai",todayStr())),cnt("prestasi"),cnt("dokumen_sekolah"),cnt("landing_banners",q=>q.eq("aktif",true))]);
+  let prof=null; try{ const r=await sb.from("madrasah").select("*").eq("id",madrasahId).maybeSingle(); prof=r.data; }catch(e){}
+  const v=x=>x==null?"—":x;
+  const st=[["banner","🖼️","Banner aktif",banner],["berita","📰","Berita",berita],["pengumuman","📢","Pengumuman aktif",pgm],["galeri","📷","Foto galeri",galeri],["agenda","🗓️","Agenda mendatang",agenda],["prestasi","🏆","Prestasi",prestasi],["dokumen","📄","Dokumen",dok]];
+  const lengkap=prof&&prof.telepon&&prof.tahun_berdiri&&prof.alamat;
+  const steps=[
+    [lengkap,"Lengkapi profil sekolah (telepon & tahun berdiri)","profil"],
+    [banner>0,"Pasang minimal 1 banner di halaman depan","banner"],
+    [berita>0,"Tulis berita pertama","berita"],
+    [pgm>0,"Buat pengumuman untuk wali murid","pengumuman"],
+    [dok>0,"Unggah dokumen yang sering dicari (formulir, surat edaran)","dokumen"]];
+  b.innerHTML=`<div class="adm-hello"><h2>Assalamu'alaikum, ${esc(A.nama)}</h2><p>Kelola isi website SD Negeri Lambada Klieng dari satu tempat. Perubahan langsung tampil di website.</p></div>
+  <div class="adm-stats">${st.map(s=>`<div class="adm-stat" onclick="location.hash='#/admin/${s[0]}'"><b>${v(s[3])}</b><span>${s[1]} ${s[2]}</span></div>`).join("")}</div>
+  <div class="adm-card"><h3>Langkah awal</h3><ul class="adm-check">${steps.map(s=>`<li><span class="${s[0]?"ok":"no"}">${s[0]?"✔":"○"}</span><span>${s[1]}</span>${s[0]?"":`<a href="#/admin/${s[2]}">Kerjakan →</a>`}</li>`).join("")}</ul></div>
+  <div class="adm-card"><h3>Pintasan</h3><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="adm-btn gold" href="#">🌐 Lihat website</a><a class="adm-btn ghost" href="index8.html?sekolah=${SEKOLAH_SLUG}">Buka Portal Amanah</a></div></div>`;
+}
+
+// ================= ADMIN: DAFTAR (CRUD generik) =================
+async function admList(key){
+  const m=MODS[key], b=$("admBody");
+  b.innerHTML='<div class="adm-empty">Memuat data…</div>';
+  const {data,error}=await sb.from(m.table).select("*").eq("madrasah_id",madrasahId);
+  if(error){ b.innerHTML=`<div class="adm-note err"><b>Gagal memuat.</b> ${esc(admErr(error))}</div>`; return; }
+  const rows=sortBy(data||[],m.sort[0],m.sort[1]);
+  A.rows=rows;
+  const cell=(r,c)=>{ const v=r[c[0]]; const t=c[2];
+    if(t==="img") return v?`<img class="adm-thumb" src="${esc(v)}" alt="">`:"—";
+    if(t==="date") return esc(fmtTgl(v,true))||"—";
+    if(t==="bool") return `<span class="adm-badge${v===false?" off":""}">${v===false?"Nonaktif":"Aktif"}</span>`;
+    if(t==="bool2") return v?'<span class="adm-badge warn">PENTING</span>':"—";
+    return esc(v??"—"); };
+  b.innerHTML=`<div class="adm-bar"><p>${esc(m.info)}</p><button class="adm-btn gold" onclick="admForm('${key}')">＋ Tambah</button></div>
+  ${rows.length?`<div class="adm-tablewrap"><table class="adm-table"><thead><tr>${m.cols.map(c=>`<th>${c[1]}</th>`).join("")}<th></th></tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr>${m.cols.map(c=>`<td>${cell(r,c)}</td>`).join("")}<td class="act"><button class="adm-btn ghost sm" onclick="admForm('${key}',${i})">Ubah</button> <button class="adm-btn red sm" onclick="admDelete('${key}',${i})">Hapus</button></td></tr>`).join("")}
+  </tbody></table></div>`:`<div class="adm-card adm-empty">Belum ada data. Klik <b>＋ Tambah</b> untuk memulai.</div>`}`;
+}
+
+function admForm(key,idx){
+  const m=MODS[key], b=$("admBody");
+  const row=idx==null?null:A.rows[idx];
+  A.editing=row; A.pending={};
+  const val=f=>{ if(row&&row[f.k]!=null) return f.t==="date"?String(row[f.k]).slice(0,10):row[f.k];
+    if(row) return f.t==="check"?false:""; 
+    return f.def==="today"?todayStr():f.def==="ta"?taNow():(f.def??(f.t==="check"?false:"")); };
+  const inp=f=>{ const v=val(f), id="f_"+f.k;
+    if(f.t==="textarea") return `<textarea class="adm-in" id="${id}" rows="${f.rows||4}">${esc(v)}</textarea>`;
+    if(f.t==="select") return `<select class="adm-in" id="${id}">${f.opts.map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("")}</select>`;
+    if(f.t==="check") return `<label class="adm-chk"><input type="checkbox" id="${id}" ${v?"checked":""}> ${esc(f.l)}</label>`;
+    if(f.t==="image") return `<input type="file" class="adm-in" id="${id}" accept="image/*" onchange="admPick('${f.k}',this,true)">${v?`<img class="adm-prev" id="pv_${f.k}" src="${esc(v)}">`:`<img class="adm-prev" id="pv_${f.k}" style="display:none">`}`;
+    if(f.t==="file") return `<input type="file" class="adm-in" id="${id}" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.zip" onchange="admPick('${f.k}',this,false)">${row&&row.file_nama?`<small>File saat ini: ${esc(row.file_nama)} (pilih file baru untuk mengganti)</small>`:""}`;
+    return `<input class="adm-in" id="${id}" type="${f.t==="number"?"number":f.t==="date"?"date":"text"}" value="${esc(v)}">`; };
+  b.innerHTML=`<div class="adm-bar"><p><b>${row?"Ubah":"Tambah"} ${esc(m.label)}</b></p><button class="adm-btn ghost" onclick="admList('${key}')">← Kembali ke daftar</button></div>
+  <form class="adm-card" id="admF"><div class="adm-form">${m.fields.map(f=>`<div class="adm-f${f.full||f.t==="textarea"?" full":""}">${f.t==="check"?"":`<label>${esc(f.l)}${f.req?" *":""}</label>`}${inp(f)}</div>`).join("")}</div>
+  <div class="adm-actions"><button class="adm-btn gold" id="admSave">💾 Simpan</button><button type="button" class="adm-btn ghost" onclick="admList('${key}')">Batal</button></div></form>`;
+  $("admF").onsubmit=e=>{ e.preventDefault(); admSave(key); };
+  window.scrollTo(0,0);
+}
+function admPick(k,input,isImg){
+  const f=input.files[0]; if(!f) return;
+  if(!isImg&&f.size>10*1024*1024){ admToast("⚠️ Ukuran file maks. 10 MB"); input.value=""; return; }
+  A.pending[k]=f;
+  if(isImg){ const pv=$("pv_"+k); if(pv){ pv.src=URL.createObjectURL(f); pv.style.display="block"; } }
+}
+function resizeImg(file,max,q){ return new Promise((res,rej)=>{ const img=new Image(), u=URL.createObjectURL(file);
+  img.onload=()=>{ const r=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement("canvas"); c.width=Math.round(img.width*r); c.height=Math.round(img.height*r); c.getContext("2d").drawImage(img,0,0,c.width,c.height); c.toBlob(b=>{URL.revokeObjectURL(u); b?res(b):rej(new Error("Gagal memproses gambar"));},"image/jpeg",q); };
+  img.onerror=()=>rej(new Error("Gambar tidak dapat dibaca")); img.src=u; }); }
+async function storageUpload(bucket,blob,ext,type){
+  const path=`${madrasahId}/${Date.now()}_${Math.random().toString(36).slice(2,7)}.${ext}`;
+  const {error}=await sb.storage.from(bucket).upload(path,blob,{contentType:type,upsert:false});
+  if(error) throw error;
+  return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
+function storageRemove(bucket,url){
+  try{ if(!bucket||!url) return; const p=BUCKET_BASE+bucket+"/"; if(url.indexOf(p)!==0) return; sb.storage.from(bucket).remove([decodeURIComponent(url.slice(p.length))]); }catch(e){}
+}
+async function admSave(key){
+  const m=MODS[key], btn=$("admSave");
+  const payload={};
+  for(const f of m.fields){
+    if(f.t==="image"||f.t==="file") continue;
+    const el=$("f_"+f.k);
+    let v;
+    if(f.t==="check") v=el.checked;
+    else if(f.t==="number") v=el.value===""?null:Number(el.value);
+    else if(f.t==="date") v=el.value||null;
+    else v=el.value.trim();
+    if(f.req&&(v===""||v==null)){ admToast("⚠️ "+f.l+" wajib diisi"); el.focus(); return; }
+    payload[f.k]=(v===""?null:v);
+  }
+  for(const f of m.fields.filter(f=>f.t==="image"||f.t==="file")){
+    if(f.req&&!A.pending[f.k]&&!(A.editing&&A.editing[f.k])){ admToast("⚠️ "+f.l+" wajib diisi"); return; }
+  }
+  btn.disabled=true; btn.textContent="Menyimpan…";
+  try{
+    const oldUrls=[];
+    for(const f of m.fields.filter(f=>f.t==="image"||f.t==="file")){
+      const file=A.pending[f.k]; if(!file) continue;
+      if(f.t==="image"){ const blob=await resizeImg(file,1600,.82); payload[f.k]=await storageUpload(m.bucket,blob,"jpg","image/jpeg"); }
+      else { const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,""); payload[f.k]=await storageUpload(m.bucket,file,ext,file.type||"application/octet-stream"); payload.file_nama=file.name; }
+      if(A.editing&&A.editing[f.k]) oldUrls.push(A.editing[f.k]);
+    }
+    let error;
+    if(A.editing){ ({error}=await sb.from(m.table).update(payload).eq("id",A.editing.id)); }
+    else { const ins={...payload,madrasah_id:madrasahId,...(m.extra?m.extra():{})}; ({error}=await sb.from(m.table).insert(ins)); }
+    if(error) throw error;
+    oldUrls.forEach(u=>storageRemove(m.bucket,u));
+    admToast("✅ Tersimpan");
+    admList(key);
+  }catch(e){
+    btn.disabled=false; btn.textContent="💾 Simpan";
+    admToast("❌ "+admErr(e));
+    const f=$("admF"); if(f&&!f.querySelector(".adm-note")) f.insertAdjacentHTML("afterbegin",`<div class="adm-note err">${esc(admErr(e))}</div>`);
+  }
+}
+async function admDelete(key,idx){
+  const m=MODS[key], r=A.rows[idx];
+  if(!confirm("Hapus data ini? Tindakan tidak dapat dibatalkan.")) return;
+  const {error}=await sb.from(m.table).delete().eq("id",r.id);
+  if(error){ admToast("❌ "+admErr(error)); return; }
+  m.fields.filter(f=>f.t==="image"||f.t==="file").forEach(f=>storageRemove(m.bucket,r[f.k]));
+  admToast("🗑️ Dihapus"); admList(key);
+}
+
+// ================= ADMIN: PROFIL SEKOLAH =================
+const PROFIL_F=[["npsn","NPSN","text"],["status_sekolah","Status sekolah","select",["Negeri","Swasta"]],["akreditasi","Akreditasi","select",["","A","B","C","Belum terakreditasi"]],["sk_akreditasi","No. SK akreditasi","text"],["tahun_berdiri","Tahun berdiri","text"],["telepon","Telepon / WhatsApp","text"],["email","Email sekolah","text"],["jam_operasional","Jam operasional","text"],["alamat","Alamat lengkap","textarea"],["moto","Moto sekolah","text"],["instagram_url","Instagram (tautan)","text"],["facebook_url","Facebook (tautan)","text"],["youtube_url","YouTube (tautan)","text"]];
+async function admProfil(){
+  const b=$("admBody");
+  const {data:m,error}=await sb.from("madrasah").select("*").eq("id",madrasahId).maybeSingle();
+  if(error||!m){ b.innerHTML=`<div class="adm-note err">Gagal memuat profil. ${esc(error?admErr(error):"")}</div>`; return; }
+  b.innerHTML=`<div class="adm-note">Data ini juga dipakai di Portal Amanah. Nama sekolah tidak diubah dari sini.</div>
+  <form class="adm-card" id="admP"><div class="adm-form">${PROFIL_F.map(f=>{ const v=m[f[0]]??""; const full=f[2]==="textarea";
+    const inp=f[2]==="select"?`<select class="adm-in" id="p_${f[0]}">${f[3].map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("")}</select>`:f[2]==="textarea"?`<textarea class="adm-in" id="p_${f[0]}" rows="3">${esc(v)}</textarea>`:`<input class="adm-in" id="p_${f[0]}" value="${esc(v)}">`;
+    return `<div class="adm-f${full?" full":""}"><label>${f[1]}</label>${inp}</div>`; }).join("")}</div>
+  <div class="adm-actions"><button class="adm-btn gold" id="admPS">💾 Simpan profil</button></div></form>`;
+  $("admP").onsubmit=async e=>{ e.preventDefault(); const pl={}; PROFIL_F.forEach(f=>{ const v=$("p_"+f[0]).value.trim(); pl[f[0]]=v||null; });
+    $("admPS").disabled=true;
+    const {data:u,error:er}=await sb.from("madrasah").update(pl).eq("id",madrasahId).select("id");
+    $("admPS").disabled=false;
+    if(er){ admToast("❌ "+admErr(er)); return; }
+    if(!u||!u.length){ admToast("❌ Tidak tersimpan: izin ubah profil belum ada. Jalankan SQL admin."); return; }
+    admToast("✅ Profil tersimpan"); };
+}
+
+// ================= ADMIN: AKUN =================
+function admAkun(){
+  $("admBody").innerHTML=`<div class="adm-card"><h3>Akun</h3><p style="font-size:14px">Masuk sebagai <b>${esc(A.nama)}</b> (${A.peran})<br><span style="color:var(--muted);font-size:12px">${esc(A.session.user.email||"")}</span></p></div>
+  <form class="adm-card" id="admPw2"><h3>Ganti kata sandi</h3><div class="adm-form"><div class="adm-f"><label>Kata sandi baru</label><input class="adm-in" type="password" id="pw1" minlength="6" autocomplete="new-password" required></div><div class="adm-f"><label>Ulangi kata sandi baru</label><input class="adm-in" type="password" id="pw2" minlength="6" autocomplete="new-password" required></div></div>
+  <div class="adm-actions"><button class="adm-btn gold">Ganti kata sandi</button></div><p style="font-size:12px;color:var(--muted);margin-top:10px">Kata sandi ini juga berlaku untuk Portal Amanah.</p></form>`;
+  $("admPw2").onsubmit=async e=>{ e.preventDefault(); if($("pw1").value!==$("pw2").value){ admToast("⚠️ Kata sandi tidak sama"); return; }
+    const {error}=await sb.auth.updateUser({password:$("pw1").value}); if(error){ admToast("❌ "+error.message); return; } admToast("✅ Kata sandi diganti"); e.target.reset(); };
+}
+
+// mulai
+onHash();
+
 </script>
 </body>
 </html>
