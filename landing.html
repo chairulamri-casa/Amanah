@@ -419,44 +419,6 @@ body.kabar-mode #kabarRoot{display:block;position:fixed;inset:0;z-index:300;over
   </div>
 </section>
 
-<!-- PENGUMUMAN -->
-<section class="section" id="pengumuman">
-  <div class="section-inner">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title">📢 <span>Pengumuman</span></h2>
-        <p class="section-desc">Informasi resmi dan penting dari sekolah</p>
-      </div>
-      <a class="see-all" href="#/kabar">Lihat semua →</a>
-    </div>
-    <div class="pgm-list" id="pgmList"><div class="empty">Memuat pengumuman...</div></div>
-  </div>
-</section>
-
-<!-- AGENDA -->
-<section class="section" id="agenda" style="display:none;background:var(--white)">
-  <div class="section-inner">
-    <div class="section-head"><div><h2 class="section-title">Agenda <span>Kegiatan</span></h2><p class="section-desc">Jadwal kegiatan sekolah yang akan datang</p></div></div>
-    <div class="ag-list" id="agendaList"></div>
-  </div>
-</section>
-
-<!-- PRESTASI -->
-<section class="section" id="prestasi" style="display:none">
-  <div class="section-inner">
-    <div class="section-head"><div><h2 class="section-title">🏆 <span>Prestasi</span></h2><p class="section-desc">Capaian membanggakan siswa dan sekolah</p></div></div>
-    <div class="pres-grid" id="prestasiGrid"></div>
-  </div>
-</section>
-
-<!-- GALERI -->
-<section class="section" id="galeri" style="display:none;background:var(--white)">
-  <div class="section-inner">
-    <div class="section-head"><div><h2 class="section-title">Galeri <span>Foto</span></h2><p class="section-desc">Momen kegiatan di SDN Lambada Klieng</p></div></div>
-    <div class="gal2" id="galeriGrid2"></div>
-  </div>
-</section>
-
 <!-- DOKUMEN -->
 <section class="section" id="dokumen" style="display:none">
   <div class="section-inner">
@@ -498,10 +460,6 @@ body.kabar-mode #kabarRoot{display:block;position:fixed;inset:0;z-index:300;over
       <div class="footer-col-title">Navigasi</div>
       <ul class="footer-links">
         <li><a href="#berita">Berita</a></li>
-        <li><a href="#pengumuman">Pengumuman</a></li>
-        <li><a href="#agenda">Agenda</a></li>
-        <li><a href="#prestasi">Prestasi</a></li>
-        <li><a href="#galeri">Galeri</a></li>
         <li><a href="#dokumen">Dokumen</a></li>
         <li><a href="#profil">Profil Sekolah</a></li>
       </ul>
@@ -577,12 +535,12 @@ async function loadData() {
 
   if (!madrasahId) {
     document.getElementById("beritaGrid").innerHTML = '<div class="empty">Data sekolah tidak ditemukan.</div>';
-    document.getElementById("pgmList").innerHTML = '<div class="empty">—</div>';
+    
     setDefaultStats();
     return;
   }
 
-  await Promise.all([loadStats(), loadBerita(), loadPengumuman(), loadAgenda(), loadPrestasi(), loadGaleriPublik(), loadDokumen()]);
+  await Promise.all([loadStats(), loadBerita(), loadDokumen()]);
 }
 
 async function loadStats() {
