@@ -879,7 +879,7 @@ function admRender(){
     <aside class="adm-side">
       <div class="adm-brand"><img src="${logoSrc()}" alt=""><div><b>SD Negeri Lambada Klieng</b><span>Admin website</span></div></div>
       <div class="adm-nav">${nav}</div>
-      <div class="adm-foot"><a class="adm-link" href="#" target="_self"><i>🌐</i>Lihat website</a><a class="adm-link" style="cursor:pointer" onclick="admLogout()"><i>🚪</i>Keluar</a></div>
+      <div class="adm-foot"><a class="adm-link" href="index8.html?sekolah=${SEKOLAH_SLUG}"><i>🧩</i>Portal kerja</a><a class="adm-link" href="#" target="_self"><i>🌐</i>Lihat website</a><a class="adm-link" style="cursor:pointer" onclick="admLogout()"><i>🚪</i>Keluar</a></div>
     </aside>
     <div class="adm-scrim" onclick="document.body.classList.remove('adm-open')"></div>
     <div class="adm-main">
@@ -1059,6 +1059,9 @@ function admAkun(){
   $("admPw2").onsubmit=async e=>{ e.preventDefault(); if($("pw1").value!==$("pw2").value){ admToast("⚠️ Kata sandi tidak sama"); return; }
     const {error}=await sb.auth.updateUser({password:$("pw1").value}); if(error){ admToast("❌ "+error.message); return; } admToast("✅ Kata sandi diganti"); e.target.reset(); };
 }
+
+// tombol navigasi publik ikut status login (satu sesi dengan portal)
+sb.auth.getSession().then(r=>{ if(r&&r.data&&r.data.session){ const b=document.querySelector(".nav-btn"); if(b) b.textContent="Dasbor Kerja →"; } }).catch(()=>{});
 
 // mulai
 onHash();
