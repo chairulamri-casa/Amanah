@@ -313,46 +313,6 @@ textarea.adm-in{resize:vertical;min-height:90px}
   .adm-form{grid-template-columns:1fr}
   .adm-who{display:none}
 }
-/* HALAMAN KABAR (berita, pengumuman, agenda, galeri, prestasi) */
-#kabarRoot{display:none}
-body.kabar-mode{overflow:hidden}
-body.kabar-mode #kabarRoot{display:block;position:fixed;inset:0;z-index:300;overflow:auto;background:var(--cream);-webkit-overflow-scrolling:touch}
-.kb-top{background:var(--navy);border-bottom:2px solid rgba(200,154,46,.35);position:sticky;top:0;z-index:5}
-.kb-top-in{max-width:1100px;margin:0 auto;padding:0 18px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.kb-brand{color:#fff;font-weight:800;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:10px;min-width:0}
-.kb-brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(200,154,46,.5)}
-.kb-back{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);font-weight:800;font-size:13px;padding:8px 16px;border-radius:9px;text-decoration:none;white-space:nowrap}
-.kb-hero{background:linear-gradient(120deg,#0D2137,#17406b 80%);color:#fff;padding:38px 0 44px}
-.kb-hero-in{max-width:1100px;margin:0 auto;padding:0 18px}
-.kb-hero h1{font-family:'Merriweather',serif;font-size:clamp(26px,4.5vw,40px);margin-bottom:6px}
-.kb-hero p{opacity:.85;font-size:15px}
-.kb-wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
-.kb-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;-webkit-overflow-scrolling:touch}
-.kb-pill{flex:0 0 auto;border:1px solid var(--border);background:#fff;color:var(--navy);font:700 14px 'Plus Jakarta Sans',sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.kb-pill b{opacity:.55;font-weight:700;margin-left:4px}
-.kb-pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.kb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
-.kb-card{background:#fff;border:1px solid #e6edf4;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;text-align:left;transition:transform .2s,box-shadow .2s}
-.kb-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-.kb-img{height:170px;background:#e8eff6;display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}
-.kb-img img{width:100%;height:100%;object-fit:cover}
-.kb-body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
-.kb-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.kb-tag{background:#e6f2ee;color:var(--green);font-weight:800;border-radius:999px;padding:3px 10px;font-size:12px}
-.kb-tag.pengumuman{background:#fdf1d6;color:#8a6410}.kb-tag.agenda{background:#e5edfb;color:#24508f}.kb-tag.galeri{background:#f1e8f8;color:#6a3d8c}.kb-tag.prestasi{background:#fde8e4;color:#a3392b}
-.kb-card h3{font-size:17px;line-height:1.3;font-weight:800;color:var(--navy)}
-.kb-card p{font-size:13.5px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.kb-empty{padding:50px 10px;text-align:center;color:var(--muted)}
-.kb-modal{position:fixed;inset:0;z-index:400;background:rgba(13,33,55,.6);display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto}
-.kb-modal-box{background:#fff;border-radius:18px;max-width:720px;width:100%;overflow:hidden;box-shadow:var(--shadow-lg)}
-.kb-modal-box img{width:100%;max-height:360px;object-fit:cover}
-.kb-modal-in{padding:20px 22px 26px}
-.kb-modal-in h2{font-size:22px;line-height:1.3;margin:8px 0 12px}
-.kb-modal-in .txt{white-space:pre-line;font-size:15px;line-height:1.7;color:#2b3f55}
-.kb-x{float:right;border:none;background:#eef2f7;border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer}
-.nav-link{color:#fff;font-weight:700;font-size:13px;text-decoration:none;margin-right:14px;opacity:.9}
-.nav-link:hover{opacity:1;color:var(--gold-light)}
-@media(max-width:480px){.nav-link{margin-right:10px;font-size:12px}.kb-brand span{display:none}}
 
 </style>
 </head>
@@ -369,7 +329,7 @@ body.kabar-mode #kabarRoot{display:block;position:fixed;inset:0;z-index:300;over
         <div class="nav-brand-sub">Aceh Besar</div>
       </div>
     </a>
-    <div style="display:flex;align-items:center"><a class="nav-link" href="#/kabar">Berita &amp; Pengumuman</a><a class="nav-btn" href="/portal?sekolah=sdn-lambada-klieng">Masuk Portal →</a></div>
+    <a class="nav-btn" href="/portal?sekolah=sdn-lambada-klieng">Masuk Portal →</a>
   </div>
 </nav>
 
@@ -390,7 +350,6 @@ body.kabar-mode #kabarRoot{display:block;position:fixed;inset:0;z-index:300;over
     <p class="hero-sub" id="heroSub">Unggul dalam Prestasi, Berkarakter Mulia, Berwawasan Lingkungan</p>
     <div class="hero-actions">
       <a class="btn-primary" href="/portal?sekolah=sdn-lambada-klieng">Masuk Portal Sekolah →</a>
-      <a class="btn-outline" href="#/kabar">Lihat Berita Terbaru</a>
     </div>
   </div>
   <div class="hero-dots" id="heroDots"></div>
@@ -404,20 +363,6 @@ body.kabar-mode #kabarRoot{display:block;position:fixed;inset:0;z-index:300;over
     <div class="stat-item"><div class="stat-num" id="statKelas">—</div><div class="stat-lbl">Kelas Aktif</div></div>
   </div>
 </div>
-
-<!-- BERITA -->
-<section class="section" id="berita" style="background:var(--white)">
-  <div class="section-inner">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title">Berita <span>Terbaru</span></h2>
-        <p class="section-desc">Informasi dan kegiatan terkini dari SDN Lambada Klieng</p>
-      </div>
-      <a class="see-all" href="#/kabar">Lihat semua →</a>
-    </div>
-    <div class="berita-grid" id="beritaGrid"><div class="empty">Memuat berita...</div></div>
-  </div>
-</section>
 
 <!-- DOKUMEN -->
 <section class="section" id="dokumen" style="display:none">
@@ -459,7 +404,6 @@ body.kabar-mode #kabarRoot{display:block;position:fixed;inset:0;z-index:300;over
     <div>
       <div class="footer-col-title">Navigasi</div>
       <ul class="footer-links">
-        <li><a href="#berita">Berita</a></li>
         <li><a href="#dokumen">Dokumen</a></li>
         <li><a href="#profil">Profil Sekolah</a></li>
       </ul>
@@ -481,7 +425,6 @@ body.kabar-mode #kabarRoot{display:block;position:fixed;inset:0;z-index:300;over
 
 </div><!-- /publicSite -->
 <div id="admRoot"></div>
-<div id="kabarRoot"></div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -534,13 +477,13 @@ async function loadData() {
   } catch(e){}
 
   if (!madrasahId) {
-    document.getElementById("beritaGrid").innerHTML = '<div class="empty">Data sekolah tidak ditemukan.</div>';
+    
     
     setDefaultStats();
     return;
   }
 
-  await Promise.all([loadStats(), loadBerita(), loadDokumen()]);
+  await Promise.all([loadStats(), loadDokumen()]);
 }
 
 async function loadStats() {
@@ -570,7 +513,7 @@ async function loadBerita() {
     const grid = document.getElementById("beritaGrid");
     if (!data || !data.length) { grid.innerHTML='<div class="empty">Belum ada berita.</div>'; return; }
     grid.innerHTML = data.map(b => `
-      <a class="berita-card" href="#/kabar/berita">
+      <a class="berita-card" href="#berita">
         ${b.foto_url ? `<img class="berita-img" src="${b.foto_url}" alt="${b.judul}" loading="lazy" onerror="this.style.display='none'"/>` : `<div class="berita-img-placeholder">📰</div>`}
         <div class="berita-body">
           <div class="berita-cat">Berita Sekolah</div>
@@ -1064,69 +1007,6 @@ sb.auth.getSession().then(r=>{ if(r&&r.data&&r.data.session){ const b=document.q
 
 // mulai
 onHash();
-// ================= HALAMAN KABAR =================
-const KB={loaded:false,items:[],tipe:"semua"};
-const KB_TIPE=[["semua","Semua"],["berita","Berita"],["pengumuman","Pengumuman"],["agenda","Agenda"],["galeri","Galeri"],["prestasi","Prestasi"]];
-const KB_IKON={berita:"📰",pengumuman:"📢",agenda:"📅",galeri:"📸",prestasi:"🏆"};
-const KB_NAMA={berita:"Berita",pengumuman:"Pengumuman",agenda:"Agenda",galeri:"Galeri",prestasi:"Prestasi"};
-function kbRoute(){
-  const on=location.hash.indexOf("#/kabar")===0;
-  document.body.classList.toggle("kabar-mode",on);
-  if(on){
-    const t=location.hash.replace("#/kabar","").replace(/^\//,"");
-    if(KB_TIPE.some(x=>x[0]===t)) KB.tipe=t;
-    kbOpen();
-  } else { const m=$("kbModal"); if(m) m.remove(); }
-}
-async function kbOpen(){
-  const root=$("kabarRoot"); if(!root) return;
-  if(!root.dataset.ok){
-    root.dataset.ok="1";
-    const logo=($("navLogo")||{}).src||"";
-    root.innerHTML=`<div class="kb-top"><div class="kb-top-in"><a class="kb-brand" href="#">${logo?`<img src="${logo}" alt="">`:""}<span>SD Negeri Lambada Klieng</span></a><a class="kb-back" href="#">← Beranda</a></div></div>
-    <div class="kb-hero"><div class="kb-hero-in"><h1>Berita &amp; pengumuman</h1><p>Kabar terbaru dari SD Negeri Lambada Klieng</p></div></div>
-    <div class="kb-wrap"><div class="kb-pills" id="kbPills"></div><div class="kb-grid" id="kbGrid"><div class="kb-empty">Memuat…</div></div></div>`;
-  }
-  if(!KB.loaded){
-    KB.loaded=true;
-    if(!madrasahId){ await new Promise(r=>{let n=0;const i=setInterval(()=>{if(madrasahId||++n>40){clearInterval(i);r();}},250);}); }
-    if(madrasahId) await kbLoad();
-  }
-  kbRender();
-}
-async function kbLoad(){
-  const q=(t)=>sb.from(t).select("*").eq("madrasah_id",madrasahId).then(r=>r.data||[],()=>[]);
-  const [b,p,a,g,pr]=await Promise.all([q("berita"),q("pengumuman"),q("kalender_akademik"),q("galeri"),q("prestasi")]);
-  const t=todayStr(), it=[];
-  b.forEach(r=>it.push({tipe:"berita",id:r.id,judul:r.judul,teks:r.konten,foto:r.foto_url,tgl:r.tanggal_terbit}));
-  p.filter(r=>r.aktif!==false&&(!r.tanggal_berakhir||r.tanggal_berakhir>=t)).forEach(r=>it.push({tipe:"pengumuman",judul:r.judul,teks:r.isi,tgl:r.tanggal,penting:r.penting}));
-  a.filter(r=>(r.tanggal_selesai||r.tanggal_mulai)>=t).forEach(r=>it.push({tipe:"agenda",judul:r.nama_kegiatan,teks:(r.jenis||"Kegiatan")+" · "+fmtTgl(r.tanggal_mulai)+(r.tanggal_selesai&&r.tanggal_selesai!==r.tanggal_mulai?" – "+fmtTgl(r.tanggal_selesai):""),tgl:r.tanggal_mulai}));
-  g.filter(r=>r.aktif!==false&&r.foto_url).forEach(r=>it.push({tipe:"galeri",judul:r.judul||"Foto kegiatan",foto:r.foto_url,tgl:r.tanggal||r.created_at}));
-  pr.forEach(r=>it.push({tipe:"prestasi",judul:r.nama_prestasi,teks:[r.juara,r.tingkat,r.nama_siswa].filter(Boolean).join(" · "),foto:r.foto_url,tgl:r.tanggal}));
-  it.sort((x,y)=>String(y.tgl||"")<String(x.tgl||"")?-1:1);
-  KB.items=it;
-}
-function kbRender(){
-  const n=k=>k==="semua"?KB.items.length:KB.items.filter(i=>i.tipe===k).length;
-  $("kbPills").innerHTML=KB_TIPE.filter(x=>x[0]==="semua"||n(x[0])>0).map(x=>`<button class="kb-pill${KB.tipe===x[0]?" on":""}" data-k="${x[0]}">${x[1]}<b>${n(x[0])}</b></button>`).join("");
-  $("kbPills").querySelectorAll("button").forEach(b=>b.onclick=()=>{KB.tipe=b.dataset.k;kbRender();});
-  const rows=KB.items.filter(i=>KB.tipe==="semua"||i.tipe===KB.tipe);
-  $("kbGrid").innerHTML=rows.length?rows.map((r,i)=>`<button class="kb-card" data-i="${KB.items.indexOf(r)}">
-    <div class="kb-img">${r.foto?`<img src="${esc(r.foto)}" alt="" loading="lazy" onerror="this.outerHTML='${KB_IKON[r.tipe]}'">`:KB_IKON[r.tipe]}</div>
-    <div class="kb-body"><div class="kb-meta"><span class="kb-tag ${r.tipe}">${r.penting?"⚠ Penting":KB_NAMA[r.tipe]}</span>${fmtTgl(r.tgl)}</div>
-    <h3>${esc(r.judul)}</h3>${r.teks?`<p>${esc(r.teks)}</p>`:""}</div></button>`).join(""):'<div class="kb-empty">Belum ada konten.</div>';
-  $("kbGrid").querySelectorAll(".kb-card").forEach(c=>c.onclick=()=>kbDetail(KB.items[+c.dataset.i]));
-}
-function kbDetail(r){
-  if(r.tipe==="galeri"){ openLightbox(r.foto,r.judul); return; }
-  const m=document.createElement("div"); m.className="kb-modal"; m.id="kbModal";
-  m.innerHTML=`<div class="kb-modal-box">${r.foto?`<img src="${esc(r.foto)}" alt="">`:""}<div class="kb-modal-in"><button class="kb-x" aria-label="Tutup">×</button>
-  <div class="kb-meta"><span class="kb-tag ${r.tipe}">${KB_NAMA[r.tipe]}</span>${fmtTgl(r.tgl)}</div><h2>${esc(r.judul)}</h2><div class="txt">${esc(r.teks||"")}</div></div></div>`;
-  m.onclick=e=>{if(e.target===m||e.target.className==="kb-x")m.remove();};
-  document.body.appendChild(m);
-}
-window.addEventListener("hashchange",kbRoute);
-kbRoute();
 
 </script>
 </body>
