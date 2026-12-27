@@ -329,7 +329,7 @@ textarea.adm-in{resize:vertical;min-height:90px}
         <div class="nav-brand-sub">Aceh Besar</div>
       </div>
     </a>
-    <a class="nav-btn" href="index8.html?sekolah=sdn-lambada-klieng">Masuk Portal →</a>
+    <a class="nav-btn" href="/portal?sekolah=sdn-lambada-klieng">Masuk Portal →</a>
   </div>
 </nav>
 
@@ -349,7 +349,7 @@ textarea.adm-in{resize:vertical;min-height:90px}
     <h1 class="hero-title" id="heroTitle">SD Negeri Lambada Klieng</h1>
     <p class="hero-sub" id="heroSub">Unggul dalam Prestasi, Berkarakter Mulia, Berwawasan Lingkungan</p>
     <div class="hero-actions">
-      <a class="btn-primary" href="index8.html?sekolah=sdn-lambada-klieng">Masuk Portal Sekolah →</a>
+      <a class="btn-primary" href="/portal?sekolah=sdn-lambada-klieng">Masuk Portal Sekolah →</a>
       <a class="btn-outline" href="#berita">Lihat Berita Terbaru</a>
     </div>
   </div>
@@ -373,7 +373,7 @@ textarea.adm-in{resize:vertical;min-height:90px}
         <h2 class="section-title">Berita <span>Terbaru</span></h2>
         <p class="section-desc">Informasi dan kegiatan terkini dari SDN Lambada Klieng</p>
       </div>
-      <a class="see-all" href="index8.html?sekolah=sdn-lambada-klieng">Lihat semua →</a>
+      <a class="see-all" href="/portal?sekolah=sdn-lambada-klieng">Lihat semua →</a>
     </div>
     <div class="berita-grid" id="beritaGrid"><div class="empty">Memuat berita...</div></div>
   </div>
@@ -387,7 +387,7 @@ textarea.adm-in{resize:vertical;min-height:90px}
         <h2 class="section-title">📢 <span>Pengumuman</span></h2>
         <p class="section-desc">Informasi resmi dan penting dari sekolah</p>
       </div>
-      <a class="see-all" href="index8.html?sekolah=sdn-lambada-klieng">Lihat semua →</a>
+      <a class="see-all" href="/portal?sekolah=sdn-lambada-klieng">Lihat semua →</a>
     </div>
     <div class="pgm-list" id="pgmList"><div class="empty">Memuat pengumuman...</div></div>
   </div>
@@ -469,8 +469,8 @@ textarea.adm-in{resize:vertical;min-height:90px}
     <div>
       <div class="footer-col-title">Portal</div>
       <ul class="footer-links">
-        <li><a href="index8.html?sekolah=sdn-lambada-klieng">Masuk Portal</a></li>
-        <li><a href="index8.html?sekolah=sdn-lambada-klieng#kerja">Jurnal Harian</a></li>
+        <li><a href="/portal?sekolah=sdn-lambada-klieng">Masuk Portal</a></li>
+        <li><a href="/portal?sekolah=sdn-lambada-klieng#kerja">Jurnal Harian</a></li>
         <li><a href="#/admin">Admin Website</a></li>
       </ul>
     </div>
@@ -879,7 +879,7 @@ function admRender(){
     <aside class="adm-side">
       <div class="adm-brand"><img src="${logoSrc()}" alt=""><div><b>SD Negeri Lambada Klieng</b><span>Admin website</span></div></div>
       <div class="adm-nav">${nav}</div>
-      <div class="adm-foot"><a class="adm-link" href="index8.html?sekolah=${SEKOLAH_SLUG}"><i>🧩</i>Portal kerja</a><a class="adm-link" href="#" target="_self"><i>🌐</i>Lihat website</a><a class="adm-link" style="cursor:pointer" onclick="admLogout()"><i>🚪</i>Keluar</a></div>
+      <div class="adm-foot"><a class="adm-link" href="/portal?sekolah=${SEKOLAH_SLUG}"><i>🧩</i>Portal kerja</a><a class="adm-link" href="#" target="_self"><i>🌐</i>Lihat website</a><a class="adm-link" style="cursor:pointer" onclick="admLogout()"><i>🚪</i>Keluar</a></div>
     </aside>
     <div class="adm-scrim" onclick="document.body.classList.remove('adm-open')"></div>
     <div class="adm-main">
@@ -922,7 +922,7 @@ async function admDasbor(){
   b.innerHTML=`<div class="adm-hello"><h2>Assalamu'alaikum, ${esc(A.nama)}</h2><p>Kelola isi website SD Negeri Lambada Klieng dari satu tempat. Perubahan langsung tampil di website.</p></div>
   <div class="adm-stats">${st.map(s=>`<div class="adm-stat" onclick="location.hash='#/admin/${s[0]}'"><b>${v(s[3])}</b><span>${s[1]} ${s[2]}</span></div>`).join("")}</div>
   <div class="adm-card"><h3>Langkah awal</h3><ul class="adm-check">${steps.map(s=>`<li><span class="${s[0]?"ok":"no"}">${s[0]?"✔":"○"}</span><span>${s[1]}</span>${s[0]?"":`<a href="#/admin/${s[2]}">Kerjakan →</a>`}</li>`).join("")}</ul></div>
-  <div class="adm-card"><h3>Pintasan</h3><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="adm-btn gold" href="#">🌐 Lihat website</a><a class="adm-btn ghost" href="index8.html?sekolah=${SEKOLAH_SLUG}">Buka Portal Amanah</a></div></div>`;
+  <div class="adm-card"><h3>Pintasan</h3><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="adm-btn gold" href="#">🌐 Lihat website</a><a class="adm-btn ghost" href="/portal?sekolah=${SEKOLAH_SLUG}">Buka Portal Amanah</a></div></div>`;
 }
 
 // ================= ADMIN: DAFTAR (CRUD generik) =================
